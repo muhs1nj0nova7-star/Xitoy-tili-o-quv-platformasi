@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="uz" data-lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#D42B2B">
+<meta name="mobile-web-app-capable" content="yes">
+<title>UzChina Learn - Xitoy tilini o'rganing!</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D42B2B;--red-dark:#b01f1f;--gold:#F5A623;--gold-dark:#d4891a;--cream:#FDF6E3;--text:#1a1a1a;--tl:#666;--sh:0 4px 24px rgba(0,0,0,.10);--r:16px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{background:var(--red);padding:0 32px;display:flex;align-items:center;gap:16px;height:64px;position:sticky;top:0;z-index:300;box-shadow:0 2px 14px rgba(0,0,0,.22);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.logo-icon{width:44px;height:44px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-family:'Noto Sans SC',sans-serif;font-weight:700;color:#fff;}
+.logo-text{color:white;}.logo-text strong{font-size:17px;font-weight:800;display:block;line-height:1.1;}.logo-text span{font-size:10px;opacity:.85;}
+.nav-links{display:flex;list-style:none;gap:1px;flex:1;}
+.nav-links a{color:rgba(255,255,255,.9);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s;white-space:nowrap;}
+.nav-links a:hover{background:rgba(255,255,255,.18);}
+.nav-links a.active{background:var(--gold);color:white;font-weight:700;}
+.tarjimon-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.32);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:12px;font-weight:600;color:white;text-decoration:none;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.tarjimon-btn:hover{background:white;color:var(--red);}
+.nav-search{display:flex;align-items:center;background:white;border-radius:24px;padding:6px 13px;gap:7px;width:170px;flex-shrink:0;}
+.nav-search input{border:none;outline:none;font-size:13px;width:100%;color:var(--text);font-family:'Noto Sans',sans-serif;}
+.nav-icons{display:flex;gap:7px;align-items:center;}
+.nav-icon{width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;border:none;position:relative;flex-shrink:0;}
+.nav-icon:hover{background:rgba(255,255,255,.3);}
+.nav-icon svg{color:white;}
+.notif-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;background:#ff4444;border-radius:50%;border:2px solid var(--red);display:block;}
+.lang-switcher{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:12px;font-weight:600;color:white;transition:all .2s;white-space:nowrap;}
+.lang-btn:hover{background:rgba(255,255,255,.28);}
+.lang-drop{position:absolute;top:calc(100% + 8px);right:0;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:none;min-width:140px;z-index:999;overflow:hidden;}
+.lang-drop.open{display:block;animation:fadeUp .2s both;}
+.lang-opt{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);transition:background .15s;}
+.lang-opt:hover{background:#f5f5f5;}
+.lang-opt.active{background:#fff5f5;color:var(--red);}
+
+/* NOTIF PANEL */
+.notif-panel{position:fixed;top:72px;right:20px;width:310px;background:white;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.2);z-index:998;display:none;}
+.notif-panel.open{display:block;animation:fadeUp .22s both;}
+.np-head{padding:13px 16px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;}
+.np-head strong{font-size:14px;}
+.np-mark{font-size:12px;color:var(--red);cursor:pointer;font-weight:600;}
+.ni{display:flex;gap:10px;padding:12px 15px;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .15s;}
+.ni:hover{background:#fafafa;}
+.ni.unread{background:#fff8f0;}
+.ni-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ni-ico.r{background:#fee2e2;}.ni-ico.g{background:#fef3c7;}
+.ni-tx strong{display:block;font-size:12px;font-weight:700;}
+.ni-tx span{font-size:11px;color:var(--tl);}
+.np-foot{padding:10px 14px;text-align:center;}
+.np-foot a{font-size:13px;color:var(--red);font-weight:600;text-decoration:none;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#fff8f0 0%,#fdf0e0 55%,#ffe0e0 100%);padding:50px 40px 38px;text-align:center;position:relative;overflow:hidden;min-height:460px;}
+.hero-pagoda{position:absolute;left:-15px;bottom:0;width:360px;height:400px;z-index:2;pointer-events:none;}
+.hero-pagoda svg{width:100%;height:100%;}
+.hero-flag{position:absolute;right:0;top:0;width:320px;height:100%;z-index:1;pointer-events:none;opacity:.9;}
+.hero-flag svg{width:100%;height:100%;}
+.hero-cloud{position:absolute;z-index:3;pointer-events:none;opacity:.5;}
+.hero-cloud svg{fill:white;filter:drop-shadow(0 2px 4px rgba(0,0,0,.07));}
+.hc1{top:20px;left:85px;width:110px;}
+.hc2{top:75px;left:45px;width:85px;}
+.hc3{bottom:45px;right:370px;width:130px;}
+.hc4{top:55px;right:355px;width:80px;}
+.hero-lantern{position:absolute;z-index:4;pointer-events:none;}
+.hl1{top:-5px;left:175px;width:52px;}
+.hl2{top:-5px;right:175px;width:52px;}
+.hero-content{position:relative;z-index:5;}
+.hero h1{font-size:34px;font-weight:800;margin-bottom:10px;animation:fadeUp .5s both;}
+.hero-cn{font-family:'Noto Sans SC',sans-serif;font-size:24px;font-weight:700;color:var(--red);margin-bottom:28px;animation:fadeUp .5s .1s both;}
+.hsk-row{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.hsk-card{background:white;border-radius:14px;padding:13px 17px;text-align:center;cursor:pointer;transition:all .25s;box-shadow:var(--sh);min-width:90px;border:2px solid #e5e5e5;text-decoration:none;color:inherit;display:block;}
+.hsk-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.16);}
+.hsk-card.red{background:var(--red);color:white;border-color:var(--red);}
+.hsk-card.gold{background:var(--gold);color:white;border-color:var(--gold);}
+.hsk-ico{font-size:19px;margin-bottom:3px;}
+.hsk-lbl{font-size:10px;font-weight:600;opacity:.8;}
+.hsk-n{font-size:28px;font-weight:900;line-height:1;margin:2px 0;}
+.hsk-t{font-size:10px;font-weight:600;opacity:.88;margin-top:2px;}
+.hero-note{color:var(--tl);font-size:13.5px;}
+.hero-note a{color:var(--red);font-weight:600;text-decoration:none;}
+.hsk-detail-wrap{margin:0 40px 26px;display:none;}
+.hsk-detail-wrap.open{display:block;animation:slideDown .4s cubic-bezier(.22,1,.36,1);}
+
+/* AFZALLIKLAR — IXCHAMROQ */
+.adv-sec{padding:40px 40px;background:linear-gradient(135deg,#fff5f5 0%,#fff8f0 100%);}
+.adv-sec-title{text-align:center;font-size:22px;font-weight:800;margin-bottom:8px;}
+.adv-sec-sub{text-align:center;font-size:13px;color:var(--tl);margin-bottom:28px;}
+.adv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:0 auto;}
+.adv-card{background:white;border-radius:14px;padding:20px 16px;text-align:center;box-shadow:0 3px 16px rgba(212,43,43,.07);transition:all .25s;border:2px solid transparent;}
+.adv-card:hover{transform:translateY(-4px);border-color:rgba(212,43,43,.2);}
+.adv-icon{font-size:28px;margin-bottom:10px;}
+.adv-card h3{font-size:13px;font-weight:800;margin-bottom:6px;}
+.adv-card p{font-size:11px;color:var(--tl);line-height:1.5;}
+.adv-tag{display:inline-block;background:var(--red);color:white;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:8px;}
+.adv-card:nth-child(even) .adv-tag{background:var(--gold);}
+
+/* CARDS SECTION */
+.sec{padding:28px 40px;}
+.sec-title{font-size:20px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.sec-title::after{content:'';flex:1;height:2px;background:linear-gradient(to right,var(--red),transparent);border-radius:2px;}
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+/* CARD */
+.card{background:white;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:all .25s;display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.13);}
+.ch{padding:13px 14px;display:flex;align-items:center;gap:8px;color:white;}
+.ch.red{background:var(--red);}.ch.gold{background:var(--gold);}
+.ch-ico{width:31px;height:31px;background:rgba(255,255,255,.24);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ch-tx strong{display:block;font-size:13px;font-weight:800;}.ch-tx span{font-size:10px;opacity:.88;}
+.cb{padding:13px;flex:1;display:flex;flex-direction:column;gap:8px;}
+.prev-box{background:var(--cream);border-radius:10px;padding:12px;text-align:center;}
+.prev-char{font-family:'Noto Sans SC',sans-serif;font-size:46px;font-weight:700;color:var(--red);line-height:1;}
+.prev-pin{font-size:12px;color:var(--tl);margin-top:3px;}
+.prev-mean{font-size:11px;font-weight:700;color:var(--text);margin-top:2px;}
+.prev-poem{font-family:'Noto Sans SC',sans-serif;font-size:12px;line-height:1.9;color:var(--text);}
+.prev-poem-title{font-size:14px;font-weight:700;margin-bottom:4px;}
+.cc{padding:10px 13px;border-top:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;gap:6px;}
+.tg-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--tl);}
+.tg-svg{width:17px;height:17px;flex-shrink:0;}
+.btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;border-radius:9px;border:none;cursor:pointer;font-size:12px;font-weight:700;font-family:'Noto Sans',sans-serif;transition:all .2s;color:white;text-decoration:none;width:100%;}
+.btn.red{background:var(--red);}.btn.red:hover{background:var(--red-dark);}
+.btn.gold{background:var(--gold);}.btn.gold:hover{background:var(--gold-dark);}
+.btn.or{background:white;color:var(--red);border:2px solid var(--red);}.btn.or:hover{background:#fff5f5;}
+.btn.og{background:white;color:var(--gold-dark);border:2px solid var(--gold);}.btn.og:hover{background:#fffbf0;}
+
+/* DETAIL */
+.detail{margin:0 40px 26px;display:none;}
+.detail.open{display:block;animation:slideDown .4s cubic-bezier(.22,1,.36,1);}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+.dbox{background:white;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.13);overflow:hidden;}
+.dh{padding:15px 22px;display:flex;align-items:center;justify-content:space-between;color:white;}
+.dh.red{background:var(--red);}.dh.gold{background:var(--gold);}
+.dh-l{display:flex;align-items:center;gap:10px;}
+.dh-ico{width:36px;height:36px;background:rgba(255,255,255,.24);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.dh h2{font-size:16px;font-weight:800;}.dh p{font-size:11px;opacity:.85;margin-top:1px;}
+.xbtn{width:30px;height:30px;background:rgba(255,255,255,.24);border:none;border-radius:50%;cursor:pointer;color:white;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.xbtn:hover{background:rgba(255,255,255,.4);}
+.db{padding:22px;}
+.tip{background:#fff5f5;border-left:4px solid var(--red);border-radius:9px;padding:10px 14px;font-size:13px;line-height:1.6;margin-bottom:18px;}
+.tip.gold{background:#fffbf0;border-left-color:var(--gold);}
+.chars-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:11px;margin-bottom:18px;}
+.char-it{background:var(--cream);border-radius:11px;padding:13px;display:flex;align-items:center;gap:11px;}
+.ch-big{font-family:'Noto Sans SC',sans-serif;font-size:44px;font-weight:700;color:var(--red);line-height:1;flex-shrink:0;}
+.ch-p{font-size:13px;color:var(--tl);}.ch-m{font-size:12px;font-weight:700;margin-top:2px;}.ch-e{font-size:11px;color:var(--tl);margin-top:3px;}
+.sent-l{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.sent{background:var(--cream);border-radius:9px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;}
+.s-cn{font-family:'Noto Sans SC',sans-serif;font-size:15px;font-weight:700;}
+.s-tr{font-size:12px;color:var(--tl);}
+.poem-c{background:linear-gradient(135deg,#f9f5ef,#ede8e0);border-radius:12px;padding:20px;margin-bottom:18px;}
+.poem-tit{font-family:'Noto Sans SC',sans-serif;font-size:20px;font-weight:700;margin-bottom:3px;}
+.poem-sub{font-size:12px;color:var(--tl);margin-bottom:12px;}
+.poem-ln{font-family:'Noto Sans SC',sans-serif;font-size:16px;line-height:2;margin-bottom:12px;}
+.poem-tr{font-size:12px;color:var(--tl);line-height:1.85;border-top:1px solid rgba(0,0,0,.1);padding-top:11px;}
+.vocab-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-bottom:18px;}
+.voc{background:var(--cream);border-radius:9px;padding:10px 12px;}
+.vc{font-family:'Noto Sans SC',sans-serif;font-size:20px;font-weight:700;color:var(--red);}
+.vp{font-size:11px;color:var(--tl);margin-top:2px;}.vm{font-size:12px;font-weight:700;margin-top:2px;}
+.quiz-w,.test-w{max-width:560px;}
+.qq{font-size:14px;font-weight:700;margin-bottom:13px;line-height:1.5;}
+.q-opts,.t-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:11px;}
+.qo,.to{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:10px;cursor:pointer;border:2px solid #eee;background:white;transition:all .2s;font-size:13px;font-family:'Noto Sans SC',sans-serif;}
+.qo:hover{border-color:var(--red);background:#fff5f5;}
+.to:hover{border-color:var(--gold);background:#fffbf0;}
+.qo.ok{border-color:#22c55e;background:#f0fdf4;pointer-events:none;}
+.qo.bad{border-color:var(--red);background:#fff5f5;pointer-events:none;}
+.qo.sc{border-color:#22c55e;background:#f0fdf4;pointer-events:none;}
+.to.sel{border-color:var(--gold);background:#fffbf0;}
+.to.correct{border-color:#22c55e;background:#f0fdf4;pointer-events:none;}
+.to.wrong{border-color:var(--red);background:#fff5f5;pointer-events:none;}
+.ql,.tl{width:25px;height:25px;border-radius:6px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Noto Sans',sans-serif;}
+.qo.ok .ql,.qo.sc .ql{background:#22c55e;color:white;}
+.qo.bad .ql{background:var(--red);color:white;}
+.to.sel .tl{background:var(--gold);color:white;}
+.to.correct .tl{background:#22c55e;color:white;}
+.to.wrong .tl{background:var(--red);color:white;}
+.qres{padding:10px 13px;border-radius:9px;font-size:13px;font-weight:600;margin-bottom:11px;display:none;}
+.qres.ok{background:#f0fdf4;color:#16a34a;border:1.5px solid #86efac;display:block;}
+.qres.bad{background:#fff5f5;color:var(--red);border:1.5px solid #fca5a5;display:block;}
+.rbtn{padding:7px 18px;background:#f3f4f6;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:'Noto Sans',sans-serif;transition:background .2s;}
+.rbtn:hover{background:#e5e7eb;}
+.t-prog{display:flex;gap:5px;margin-bottom:18px;}
+.t-dot{height:5px;flex:1;border-radius:5px;background:#e5e7eb;transition:background .3s;}
+.t-dot.done{background:var(--gold);}
+.t-nav{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;}
+.dcta{padding:0 22px 22px;display:flex;gap:9px;flex-wrap:wrap;}
+.dcta .btn{width:auto;flex:1;min-width:170px;}
+.div{height:1px;background:rgba(0,0,0,.07);margin:16px 0;}
+.lr{display:inline-block;background:var(--red);color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:8px;}
+.lg{display:inline-block;background:var(--gold);color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:8px;}
+
+/* FOOTER */
+footer{background:white;padding:20px 40px;display:flex;justify-content:center;gap:36px;border-top:1px solid rgba(0,0,0,.07);flex-wrap:wrap;}
+.fsoc{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);transition:transform .2s;}
+.fsoc:hover{transform:translateY(-2px);}
+.si{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.si.tg{background:#2AABEE;}.si.ig{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);}.si.yt{background:#FF0000;}.si.fb{background:#1877F2;}
+.st strong{display:block;font-size:13px;font-weight:700;}.st span{font-size:11px;color:var(--tl);}
+
+/* ADMIN */
+.adm-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;}
+.adm-ov.open{display:flex;}
+.adm-modal{background:white;border-radius:18px;width:880px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 16px 70px rgba(0,0,0,.28);}
+.adm-hd{background:var(--red);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:white;border-radius:18px 18px 0 0;position:sticky;top:0;z-index:10;}
+.adm-hd h2{font-size:17px;font-weight:800;}
+.adm-close{width:30px;height:30px;background:rgba(255,255,255,.24);border:none;border-radius:50%;cursor:pointer;color:white;font-size:17px;display:flex;align-items:center;justify-content:center;}
+.adm-tabs{display:flex;border-bottom:2px solid #f0f0f0;padding:0 22px;}
+.atab{padding:11px 16px;cursor:pointer;font-size:13px;font-weight:600;color:var(--tl);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.atab.active{color:var(--red);border-bottom-color:var(--red);}
+.adm-body{padding:22px;}
+.atc{display:none;}.atc.active{display:block;}
+.stat-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.stat-c{background:var(--cream);border-radius:12px;padding:14px;text-align:center;}
+.sn{font-size:30px;font-weight:900;color:var(--red);}
+.stat-c.gold .sn{color:var(--gold-dark);}
+.stat-c.green .sn{color:#16a34a;}
+.sl{font-size:12px;color:var(--tl);margin-top:2px;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#f8f9fa;padding:9px 11px;text-align:left;font-weight:700;color:var(--tl);font-size:10px;text-transform:uppercase;letter-spacing:.04em;}
+td{padding:9px 11px;border-bottom:1px solid #f0f0f0;}
+tr:hover td{background:#fafafa;}
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg.red{background:#fee2e2;color:var(--red);}
+.bdg.green{background:#dcfce7;color:#16a34a;}
+.bdg.gold{background:#fef3c7;color:var(--gold-dark);}
+.aform{display:flex;flex-direction:column;gap:12px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:11px;font-weight:700;color:var(--tl);}
+.fg input,.fg select,.fg textarea{padding:8px 11px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13px;font-family:'Noto Sans',sans-serif;outline:none;transition:border .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);}
+.fg textarea{resize:vertical;min-height:70px;}
+.asave{background:var(--red);color:white;padding:9px 22px;border:none;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Noto Sans',sans-serif;transition:background .2s;}
+.asave:hover{background:var(--red-dark);}
+.ll{display:flex;flex-direction:column;gap:9px;}
+.li{background:var(--cream);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.li input{flex:1;min-width:180px;padding:7px 10px;border:1.5px solid #e5e7eb;border-radius:7px;font-size:12px;font-family:'Noto Sans',sans-serif;outline:none;}
+.li input:focus{border-color:var(--red);}
+.ll-lbl{font-size:12px;font-weight:700;min-width:110px;}
+.sl-btn{padding:6px 14px;background:var(--red);color:white;border:none;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;font-family:'Noto Sans',sans-serif;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* RESPONSIVE */
+
+
+
+
+/* ======================================================
+   ZAMONAVIY ANIMATSIYALAR
+   ====================================================== */
+
+/* --- Asosiy keyframe-lar --- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5) rotate(-10deg);}70%{transform:scale(1.1) rotate(2deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes floatY2{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,43,43,.4);}50%{box-shadow:0 0 0 10px rgba(212,43,43,0);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-180deg) scale(0);}to{opacity:1;transform:rotate(0) scale(1);}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.3);}50%{opacity:1;transform:scale(1.05);}70%{transform:scale(.9);}100%{transform:scale(1);}}
+@keyframes typewriter{from{width:0;}to{width:100%;}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes wobble{0%,100%{transform:rotate(0);}25%{transform:rotate(-5deg);}75%{transform:rotate(5deg);}}
+@keyframes ripple{0%{transform:scale(0);opacity:.6;}100%{transform:scale(2.5);opacity:0;}}
+@keyframes countUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes particles{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(-80px) rotate(720deg);opacity:0;}}
+@keyframes slideDownFade{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 10px rgba(212,43,43,0);}50%{text-shadow:0 0 20px rgba(212,43,43,.5),0 0 40px rgba(245,166,35,.3);}}
+
+/* --- Scroll-trigger utility --- */
+.anim-hidden{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.anim-hidden.anim-from-left{transform:translateX(-40px);}
+.anim-hidden.anim-from-right{transform:translateX(40px);}
+.anim-hidden.anim-scale{transform:scale(.88);}
+.anim-hidden.anim-pop{transform:scale(.5) rotate(-8deg);}
+.anim-visible{opacity:1 !important;transform:none !important;}
+
+/* --- HERO --- */
+.hero h1{animation:fadeUp .7s cubic-bezier(.22,1,.36,1) both;}
+.hero-cn{animation:fadeUp .7s .15s cubic-bezier(.22,1,.36,1) both;}
+.hero-note{animation:fadeIn .8s .5s both;}
+
+/* HSK cards stagger */
+.hsk-card{animation:scaleIn .5s both;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;}
+.hsk-card:nth-child(1){animation-delay:.1s;}
+.hsk-card:nth-child(2){animation-delay:.17s;}
+.hsk-card:nth-child(3){animation-delay:.24s;}
+.hsk-card:nth-child(4){animation-delay:.31s;}
+.hsk-card:nth-child(5){animation-delay:.38s;}
+.hsk-card:nth-child(6){animation-delay:.45s;}
+.hsk-card:hover{transform:translateY(-8px) scale(1.04) !important;box-shadow:0 18px 40px rgba(0,0,0,.22);}
+.hsk-card.red:hover{box-shadow:0 18px 40px rgba(212,43,43,.4);}
+.hsk-card.gold:hover{box-shadow:0 18px 40px rgba(245,166,35,.4);}
+
+/* HSK number bounce on hover */
+.hsk-n{transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.hsk-card:hover .hsk-n{transform:scale(1.2);}
+
+/* Lantern float */
+.hero-lantern{animation:floatY 3.5s ease-in-out infinite;}
+.hl2{animation:floatY2 4s ease-in-out infinite;}
+
+/* Pagoda subtle bob */
+.hero-pagoda{animation:floatY 6s ease-in-out infinite;}
+
+/* --- NAV --- */
+nav{animation:slideDownFade .5s both;}
+.tarjimon-btn{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.tarjimon-btn:hover{transform:scale(1.06);}
+.nav-icon{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.nav-icon:hover{transform:scale(1.15) rotate(8deg);}
+.lang-btn{transition:all .25s cubic-bezier(.34,1.56,.64,1);}
+.lang-btn:hover{transform:scale(1.05);}
+
+/* Logo hover */
+.logo-icon{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.logo:hover .logo-icon{transform:rotate(10deg) scale(1.1);}
+
+/* Nav links underline animation */
+.nav-links a{position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:50%;width:0;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:all .25s;transform:translateX(-50%);}
+.nav-links a:hover::after{width:80%;}
+.nav-links a.active::after{display:none;}
+
+/* --- ADV CARDS --- */
+.adv-card{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,border-color .35s;}
+.adv-card:hover{transform:translateY(-10px) scale(1.02);}
+.adv-icon{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.adv-card:hover .adv-icon{transform:scale(1.15) rotate(8deg);}
+.adv-tag{transition:all .25s;}
+.adv-card:hover .adv-tag{transform:scale(1.05);}
+
+/* Shimmer effect on adv-sec title */
+.adv-sec-title{background:linear-gradient(90deg,var(--text) 40%,var(--red) 50%,var(--gold) 60%,var(--text) 70%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite;}
+
+/* --- LESSON CARDS --- */
+.card{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;}
+.card:hover{transform:translateY(-8px) scale(1.02) !important;}
+.ch{position:relative;overflow:hidden;}
+.ch::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:rgba(255,255,255,.15);transform:skewX(-20deg);transition:left .5s;}
+.card:hover .ch::after{left:120%;}
+
+/* Preview char bounce */
+.prev-char{transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.card:hover .prev-char{transform:scale(1.12);}
+
+/* Buttons */
+.btn{position:relative;overflow:hidden;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.2);border-radius:50%;transform:translate(-50%,-50%);transition:width .5s,height .5s;}
+.btn:hover::before{width:300px;height:300px;}
+.btn:hover{transform:translateY(-2px);}
+.btn.red:hover{box-shadow:0 8px 24px rgba(212,43,43,.4);}
+.btn.gold:hover{box-shadow:0 8px 24px rgba(245,166,35,.4);}
+.btn:active{transform:scale(.96);}
+
+/* --- DETAIL PANELS --- */
+.dbox{animation:scaleIn .4s cubic-bezier(.22,1,.36,1) both;}
+.char-it{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.char-it:hover{transform:scale(1.04);box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.ch-big{transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.char-it:hover .ch-big{transform:scale(1.15);}
+.sent{transition:all .25s;}
+.sent:hover{transform:translateX(6px);background:#fff5f5;}
+.voc{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.voc:hover{transform:translateY(-4px);box-shadow:0 6px 16px rgba(212,43,43,.12);}
+.vc{transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.voc:hover .vc{transform:scale(1.2);}
+
+/* Quiz/Test options */
+.qo,.to{transition:all .25s cubic-bezier(.34,1.56,.64,1);}
+.qo:hover{transform:translateX(6px);}
+.to:hover{transform:translateX(6px);}
+.qo.ok,.qo.bad,.qo.sc,.to.correct,.to.wrong{animation:bounceIn .4s both;}
+
+/* --- FOOTER --- */
+.fsoc{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.fsoc:hover{transform:translateY(-6px) scale(1.05);}
+.si{transition:all .3s;}
+.fsoc:hover .si{box-shadow:0 8px 20px rgba(0,0,0,.2);}
+
+/* --- NOTIF PANEL --- */
+.notif-panel{animation:slideDownFade .3s cubic-bezier(.22,1,.36,1) both;}
+.ni{transition:all .2s;}
+.ni:hover{transform:translateX(4px);}
+
+/* --- ADMIN PANEL --- */
+.adm-modal{animation:scaleIn .35s cubic-bezier(.22,1,.36,1) both;}
+.stat-c{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.stat-c:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.sn{animation:countUp .6s both;}
+.atab{transition:all .25s;}
+.atab:hover{color:var(--red);background:#fff5f5;}
+
+/* --- SCROLL PROGRESS BAR --- */
+.scroll-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));z-index:9999;width:0%;transition:width .1s linear;border-radius:0 3px 3px 0;}
+
+/* --- FLOATING PARTICLES --- */
+.particle{position:fixed;pointer-events:none;border-radius:50%;z-index:9998;animation:particles .8s ease-out forwards;}
+
+/* --- HSK DETAIL panel --- */
+.hsk-detail-wrap.open{animation:slideDown .45s cubic-bezier(.22,1,.36,1);}
+
+/* --- Pulse on notif badge --- */
+.notif-dot{animation:pulse 2s infinite;}
+
+/* --- Typing cursor on hero subtitle --- */
+.logo-text strong{overflow:hidden;}
+
+/* Ripple on nav buttons */
+.nav-icon::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.3);border-radius:50%;transform:translate(-50%,-50%);transition:width .4s,height .4s,opacity .4s;}
+.nav-icon:active::after{width:60px;height:60px;opacity:0;}
+
+/* --- PAGE LOADER --- */
+.page-loader{position:fixed;inset:0;background:var(--cream);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn 0s both;}
+.page-loader.hide{animation:fadeIn .5s reverse both;pointer-events:none;}
+.loader-logo{font-family:'Noto Sans SC',sans-serif;font-size:60px;animation:spinIn .8s cubic-bezier(.34,1.56,.64,1) both;}
+.loader-text{font-size:18px;font-weight:800;color:var(--red);margin-top:12px;animation:fadeUp .6s .3s both;}
+.loader-bar{width:160px;height:4px;background:#eee;border-radius:4px;margin-top:16px;overflow:hidden;}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:4px;animation:typewriter .8s .4s ease-out both;}
+
+/* Gradient animated hero bg */
+.hero{background:linear-gradient(135deg,#fff8f0,#fdf0e0,#ffe0e0,#fff5f0);background-size:400% 400%;animation:gradientShift 8s ease infinite;}
+
+/* Mobile optimizatsiya */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+
+
+/* ================================================================
+   MOSLASHUVCHAN DIZAYN — iOS, Android, Tablet, Desktop
+   ================================================================ */
+
+/* ---- Large Desktop 1400px+ ---- */
+@media(min-width:1400px){
+  nav{padding:0 60px;}
+  .hero{padding:60px 80px 50px;}
+  .hero h1{font-size:42px;}
+  .hero-cn{font-size:28px;}
+  .hero-pagoda{width:420px;height:460px;}
+  .hero-flag{width:380px;}
+  .sec,.adv-sec{padding:40px 80px;}
+  .cards-grid{grid-template-columns:repeat(4,1fr);}
+  .adv-cards{grid-template-columns:repeat(4,1fr);max-width:1300px;}
+}
+
+/* ---- Desktop 1200px ---- */
+@media(max-width:1200px){
+  nav{padding:0 20px;gap:12px;}
+  .nav-search{width:155px;}
+  .logo-text strong{font-size:15px;}
+  .logo-text span{display:none;}
+}
+
+/* ---- Laptop 1024px ---- */
+@media(max-width:1024px){
+  nav{padding:0 16px;gap:10px;}
+  .nav-search{width:140px;}
+  .tarjimon-btn span{display:none;}
+  .tarjimon-btn::before{content:'🌐';}
+  .adv-cards{grid-template-columns:repeat(2,1fr);}
+  .hero-pagoda{width:280px;height:320px;}
+  .hero-flag{width:240px;}
+}
+
+/* ---- Tablet 900px ---- */
+@media(max-width:900px){
+  .cards-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
+  .detail,.hsk-detail-wrap{margin:0 16px 20px;}
+  .stat-g{grid-template-columns:repeat(2,1fr);}
+  .adm-modal{width:96vw;}
+  .hero h1{font-size:28px;}
+  .hero-cn{font-size:20px;}
+  .hero-pagoda{width:220px;height:260px;}
+  .hero-flag{width:200px;}
+  .sec{padding:24px 20px;}
+  .adv-sec{padding:32px 20px;}
+  .chars-g{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ---- Mobile Large 640px ---- */
+@media(max-width:640px){
+  /* NAV */
+  nav{padding:0 12px;gap:8px;height:56px;}
+  .nav-links{display:none;}
+  .nav-search{display:none;}
+  .logo-icon{width:38px;height:38px;font-size:19px;}
+  .logo-text strong{font-size:14px;}
+  .logo-text span{display:none;}
+  .tarjimon-btn{padding:5px 10px;font-size:11px;}
+  .tarjimon-btn span{display:none;}
+  .tarjimon-btn::before{content:'🌐';}
+  .nav-icon{width:32px;height:32px;}
+
+  /* HERO */
+  .hero{padding:24px 12px;min-height:auto;}
+  .hero h1{font-size:20px;margin-bottom:8px;}
+  .hero-cn{font-size:18px;margin-bottom:20px;}
+  .hero-pagoda{width:150px;height:185px;left:-20px;}
+  .hero-flag{width:130px;}
+  .hero-cloud{display:none;}
+  .hero-lantern.hl1{left:120px;width:40px;}
+  .hero-lantern.hl2{right:120px;width:40px;}
+  .hsk-row{gap:7px;margin-bottom:14px;}
+  .hsk-card{min-width:76px;padding:10px 12px;}
+  .hsk-ico{font-size:16px;}
+  .hsk-n{font-size:22px;}
+  .hsk-t{font-size:9px;}
+  .hero-note{font-size:12px;}
+
+  /* ADV */
+  .adv-sec{padding:24px 12px;}
+  .adv-sec-title{font-size:18px;-webkit-text-fill-color:var(--red);background:none;}
+  .adv-sec-sub{font-size:12px;margin-bottom:18px;}
+  .adv-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .adv-card{padding:16px 12px;border-radius:12px;}
+  .adv-icon{font-size:22px;margin-bottom:8px;}
+  .adv-card h3{font-size:11px;margin-bottom:4px;}
+  .adv-card p{font-size:10px;}
+  .adv-tag{font-size:8px;padding:2px 6px;}
+
+  /* CARDS */
+  .sec{padding:16px 12px;}
+  .sec-title{font-size:16px;margin-bottom:14px;}
+  .cards-grid{grid-template-columns:1fr;gap:12px;}
+  .ch{padding:11px 12px;}
+  .ch-tx strong{font-size:12px;}
+  .cb{padding:12px;}
+  .prev-char{font-size:42px;}
+  .cc{padding:9px 12px;}
+  .btn{font-size:11px;padding:8px 10px;}
+
+  /* DETAIL */
+  .detail{margin:0 6px 14px;}
+  .dh{padding:12px 14px;}
+  .dh h2{font-size:14px;}
+  .dh p{font-size:10px;}
+  .db{padding:16px 14px;}
+  .chars-g{grid-template-columns:1fr 1fr;}
+  .char-it{padding:11px;}
+  .ch-big{font-size:36px;}
+  .ch-p{font-size:12px;}
+  .ch-m{font-size:11px;}
+  .vocab-g{grid-template-columns:repeat(3,1fr);gap:7px;}
+  .voc{padding:9px 10px;}
+  .vc{font-size:17px;}
+  .dcta{padding:0 14px 14px;flex-direction:column;}
+  .dcta .btn{min-width:auto;flex:none;width:100%;}
+  .poem-ln{font-size:14px;}
+  .tip{font-size:12px;padding:9px 12px;}
+
+  /* HSK DETAIL */
+  .hsk-detail-wrap{margin:0 6px 14px;}
+
+  /* QUIZ/TEST */
+  .qq,.quiz-q-text,.t-q{font-size:13px;}
+  .qo,.to{padding:10px 11px;font-size:12px;}
+  .ql,.tl{width:22px;height:22px;font-size:10px;}
+
+  /* FOOTER */
+  footer{gap:12px;padding:14px 10px;flex-wrap:wrap;}
+  .fsoc{gap:8px;}
+  .si{width:38px;height:38px;border-radius:9px;}
+  .st strong{font-size:12px;}
+  .st span{font-size:10px;}
+
+  /* ADMIN */
+  .adm-modal{border-radius:12px;max-height:95vh;}
+  .adm-hd{padding:13px 16px;}
+  .adm-hd h2{font-size:15px;}
+  .adm-tabs{padding:0 12px;overflow-x:auto;gap:0;}
+  .atab{padding:9px 12px;font-size:11px;white-space:nowrap;}
+  .adm-body{padding:14px;}
+  .stat-g{grid-template-columns:1fr 1fr;gap:10px;}
+  .sn{font-size:24px;}
+  .frow{grid-template-columns:1fr;}
+  table{font-size:11px;}
+  th{padding:7px 8px;font-size:9px;}
+  td{padding:7px 8px;}
+
+  /* NOTIF PANEL */
+  .notif-panel{width:calc(100vw - 24px);right:12px;}
+
+  /* SCROLL BAR */
+  .scroll-bar{height:2px;}
+}
+
+/* ---- Small Mobile 375px (iPhone SE, older iPhones) ---- */
+@media(max-width:390px){
+  nav{padding:0 8px;gap:5px;}
+  .logo-icon{width:34px;height:34px;font-size:17px;}
+  .logo-text strong{font-size:13px;}
+  .tarjimon-btn{display:none;}
+  .hero h1{font-size:18px;}
+  .hero-cn{font-size:16px;}
+  .hsk-row{gap:5px;}
+  .hsk-card{min-width:68px;padding:8px 10px;}
+  .hsk-n{font-size:20px;}
+  .hsk-t{font-size:8px;}
+  .adv-cards{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .adv-card{padding:12px 10px;}
+  .adv-icon{font-size:20px;}
+  .adv-card h3{font-size:10px;}
+  .adv-card p{display:none;}
+  .vocab-g{grid-template-columns:repeat(2,1fr);}
+  footer{gap:8px;}
+}
+
+/* ---- Safe Area (iPhone X+ notch) ---- */
+@supports(padding-top: env(safe-area-inset-top)){
+  nav{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right));}
+  footer{padding-bottom:max(14px, env(safe-area-inset-bottom));}
+  .adm-modal{padding-bottom:max(0px, env(safe-area-inset-bottom));}
+}
+
+/* ---- Landscape Mobile ---- */
+@media(max-width:812px) and (orientation:landscape){
+  .hero{min-height:auto;padding:16px 12px;}
+  .hero h1{font-size:18px;}
+  .hero-cn{font-size:16px;margin-bottom:12px;}
+  .hero-pagoda{width:120px;height:140px;}
+  .hero-flag{width:100px;}
+  .hsk-row{gap:6px;margin-bottom:10px;}
+  .hsk-card{padding:7px 10px;min-width:70px;}
+  .hsk-n{font-size:20px;}
+  .adv-cards{grid-template-columns:repeat(4,1fr);}
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ---- Tablet Portrait 768px ---- */
+@media(min-width:641px) and (max-width:768px){
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+  .adv-cards{grid-template-columns:repeat(2,1fr);}
+  .hero-pagoda{width:200px;height:240px;}
+  nav{padding:0 16px;}
+}
+
+/* ---- iPad Pro 1024px ---- */
+@media(min-width:769px) and (max-width:1024px){
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+  .adv-cards{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ---- Dark mode support ---- */
+@media(prefers-color-scheme:dark){
+  :root{
+    --cream:#1a1a2e;
+    --text:#f0f0f0;
+    --tl:#aaa;
+    --sh:0 4px 24px rgba(0,0,0,.4);
+  }
+  body{background:var(--cream);}
+  .card,.dbox,.adm-modal,.notif-panel,.stat-c,.char-it,.sent,.voc,.prev-box,.poem-c,footer,.adv-card{background:#16213e;color:var(--text);}
+  .adv-sec{background:linear-gradient(135deg,#12122a,#1a1a30);}
+  .hero{background:linear-gradient(135deg,#1a0a0a,#1a1508,#2a0a0a);}
+  nav{background:#8B0000;}
+  .hsk-card:not(.red):not(.gold){background:#16213e;border-color:#333;color:var(--text);}
+  th{background:#0f3460;}
+  td{border-color:#333;}
+  tr:hover td{background:#1a2a4a;}
+  .li,.link-item{background:#1a2a4a;}
+  .form-group input,.form-group select{background:#16213e;color:var(--text);border-color:#333;}
+  .tip{background:#2a0a0a;}
+  .tip.gold{background:#1a1008;}
+  .atab:hover{background:#2a1a2a;}
+  .adv-sec-title{-webkit-text-fill-color:var(--gold);}
+  .rbtn{background:#2a2a3a;color:var(--text);}
+  .qo,.to{background:#16213e;border-color:#333;color:var(--text);}
+}
+
+/* ---- Print ---- */
+@media print{
+  nav,.tarjimon-btn,.nav-icons,.adm-ov,.scroll-bar,.notif-panel,footer{display:none!important;}
+  .hero{min-height:auto;}
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+  .detail{display:block!important;}
+}
+
+/* ---- High DPI / Retina displays ---- */
+@media(-webkit-min-device-pixel-ratio:2),(min-resolution:192dpi){
+  nav{box-shadow:0 1px 7px rgba(0,0,0,.22);}
+}
+
+/* ---- Touch devices — remove hover animations ---- */
+@media(hover:none) and (pointer:coarse){
+  .card:hover,.adv-card:hover,.hsk-card:hover,.fsoc:hover{transform:none !important;}
+  .btn:hover{transform:translateY(-1px) !important;}
+  /* Larger touch targets */
+  .btn{min-height:44px;}
+  .nav-icon{min-width:44px;min-height:44px;}
+  .hsk-card{min-height:44px;}
+  .qo,.to{min-height:48px;}
+  .atab{min-height:44px;}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+
+
+/* ============================================
+   HAMBURGER — 3 qator, o'ng tomonda
+   ============================================ */
+.mob-right{display:none;align-items:center;gap:8px;margin-left:auto;}
+
+.hamburger-btn{
+  display:flex;flex-direction:column;justify-content:center;
+  gap:5px;width:40px;height:40px;padding:8px;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);
+  border-radius:10px;cursor:pointer;transition:all .3s;flex-shrink:0;
+}
+.hamburger-btn:hover{background:rgba(255,255,255,.28);}
+.hb-line{
+  display:block;width:100%;height:2px;background:white;
+  border-radius:2px;transition:transform .35s cubic-bezier(.4,0,.2,1),
+                               opacity .25s,width .3s;transform-origin:center;
+}
+/* Animated X when open */
+.hamburger-btn.open .hb-line:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger-btn.open .hb-line:nth-child(2){opacity:0;width:0;}
+.hamburger-btn.open .hb-line:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile slide-down drawer */
+.mobile-drawer{
+  position:fixed;top:56px;left:0;right:0;
+  background:var(--red);z-index:299;
+  max-height:0;overflow:hidden;
+  transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .3s;
+  opacity:0;
+  box-shadow:0 12px 40px rgba(0,0,0,.3);
+}
+.mobile-drawer.open{max-height:520px;opacity:1;}
+.drawer-inner{padding:10px 14px 16px;}
+.drawer-links{display:flex;flex-direction:column;gap:2px;}
+.drawer-links a{
+  color:rgba(255,255,255,.92);text-decoration:none;
+  padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+  transition:background .2s,transform .2s;
+}
+.drawer-links a:hover,.drawer-links a.active{
+  background:rgba(255,255,255,.18);transform:translateX(4px);
+}
+.drawer-divider{height:1px;background:rgba(255,255,255,.15);margin:8px 0;}
+.drawer-tarjimon{
+  display:flex;align-items:center;gap:10px;
+  color:white;text-decoration:none;
+  padding:11px 14px;border-radius:10px;font-size:13px;font-weight:600;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);
+  margin-top:4px;transition:background .2s;
+}
+.drawer-tarjimon:hover{background:rgba(255,255,255,.22);}
+.drawer-bottom{
+  display:flex;gap:8px;margin-top:8px;padding-top:8px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.drawer-lang-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);
+  border-radius:9px;color:white;font-size:12px;font-weight:600;cursor:pointer;
+  transition:background .2s;
+}
+.drawer-lang-btn:hover{background:rgba(255,255,255,.22);}
+.drawer-lang-btn.active-lang{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.5);}
+
+/* Overlay */
+.drawer-overlay{
+  position:fixed;inset:0;top:56px;background:rgba(0,0,0,.45);
+  z-index:298;display:none;backdrop-filter:blur(2px);
+}
+.drawer-overlay.open{display:block;}
+
+/* Show mobile elements */
+@media(max-width:768px){
+  .mob-right{display:flex;}
+  .nav-links{display:none;}
+  .tarjimon-btn{display:none;}
+  .nav-search{display:none;}
+  .nav-icons{display:none;}
+  nav{height:56px;padding:0 14px;justify-content:space-between;}
+  .logo-text span{display:none;}
+  .logo-icon{width:40px;height:40px;font-size:20px;}
+  .logo-text strong{font-size:15px;}
+}
+@media(max-width:400px){
+  nav{padding:0 10px;}
+  .logo-icon{width:36px;height:36px;font-size:18px;}
+  .logo-text strong{font-size:13px;}
+  .hamburger-btn{width:36px;height:36px;padding:7px;gap:4px;}
+}
+
+/* Mobile nav-icon styling */
+.mob-right .nav-icon, .mob-right .mob-notif{
+  width:38px;height:38px;
+  background:rgba(255,255,255,.15);
+  border:1.5px solid rgba(255,255,255,.2);
+  border-radius:50%;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <!-- LOGO -->
+  <a href="#" class="logo">
+    <div class="logo-icon">学</div>
+    <div class="logo-text">
+      <strong>UzChina Learn</strong>
+      <span data-t="subtitle">Xitoy tilini oson va qiziqarli o'rganing!</span>
+    </div>
+  </a>
+
+  <!-- DESKTOP: links -->
+  <ul class="nav-links">
+    <li><a href="#top" data-t="nav_home">Bosh sahifa</a></li>
+    <li><a href="#kurslar" class="active" data-t="nav_courses">Kurslar</a></li>
+    <li><a href="#afzalliklar" data-t="nav_adv">Afzalliklar</a></li>
+    <li><a href="#darslar" data-t="nav_lit">Adabiyot</a></li>
+    <li><a href="#mashqlar" data-t="nav_ex">Mashqlar</a></li>
+    <li><a href="#testlar" data-t="nav_test">Testlar</a></li>
+    <li><a href="#aloqa" data-t="nav_contact">Aloqa</a></li>
+  </ul>
+
+  <!-- DESKTOP: tarjimon + search + icons -->
+  <a href="https://t.me/uzchina_tarjimon" target="_blank" class="tarjimon-btn">
+    🌐 <span data-t="tarjimon">Tarjimonlik xizmati</span>
+  </a>
+  <div class="nav-search">
+    <svg width="13" height="13" fill="none" stroke="#aaa" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" data-ph="search" placeholder="Qidiruv...">
+  </div>
+  <div class="nav-icons">
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLang(event)" id="langBtn">🇺🇿 UZ ▾</button>
+      <div class="lang-drop" id="langDrop">
+        <div class="lang-opt active" onclick="setLang('uz',event)">🇺🇿 O'zbekcha</div>
+        <div class="lang-opt" onclick="setLang('ru',event)">🇷🇺 Русский</div>
+        <div class="lang-opt" onclick="setLang('en',event)">🇬🇧 English</div>
+        <div class="lang-opt" onclick="setLang('zh',event)">🇨🇳 中文</div>
+      </div>
+    </div>
+    <button class="nav-icon" onclick="toggleNotif(event)" id="notifBtn">
+      <div class="notif-dot" id="notifDot" style="display:block;"></div>
+      <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </button>
+    <button class="nav-icon" onclick="openAdmin()" title="Admin Panel">
+      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+    </button>
+  </div>
+
+  <!-- MOBILE: o'ng tomonda — notification + hamburger -->
+  <div class="mob-right">
+    <button class="nav-icon mob-notif" onclick="toggleNotif(event)" aria-label="Bildirishnomalar">
+      <div class="notif-dot" style="display:block;"></div>
+      <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </button>
+    <button class="hamburger-btn" id="hamburger" onclick="toggleMenu()" aria-label="Menyu">
+      <span class="hb-line"></span>
+      <span class="hb-line"></span>
+      <span class="hb-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER MENU -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-inner">
+    <div class="drawer-links">
+      <a href="#top" onclick="closeMenu()" data-t="nav_home">🏠 Bosh sahifa</a>
+      <a href="#kurslar" onclick="closeMenu()" data-t="nav_courses">📚 Kurslar</a>
+      <a href="#afzalliklar" onclick="closeMenu()" data-t="nav_adv">⭐ Afzalliklar</a>
+      <a href="#darslar" onclick="closeMenu()" data-t="nav_lit">📜 Adabiyot</a>
+      <a href="#mashqlar" onclick="closeMenu()" data-t="nav_ex">✏️ Mashqlar</a>
+      <a href="#testlar" onclick="closeMenu()" data-t="nav_test">📋 Testlar</a>
+      <a href="#aloqa" onclick="closeMenu()" data-t="nav_contact">📬 Aloqa</a>
+    </div>
+    <div class="drawer-divider"></div>
+    <a href="https://t.me/uzchina_tarjimon" target="_blank" class="drawer-tarjimon" onclick="closeMenu()">
+      🌐 <span data-t="tarjimon">Tarjimonlik xizmati</span>
+    </a>
+    <div class="drawer-bottom">
+      <button class="drawer-lang-btn active-lang" id="dlUZ" onclick="setLangMob('uz')">🇺🇿 UZ</button>
+      <button class="drawer-lang-btn" id="dlRU" onclick="setLangMob('ru')">🇷🇺 RU</button>
+      <button class="drawer-lang-btn" id="dlEN" onclick="setLangMob('en')">🇬🇧 EN</button>
+      <button class="drawer-lang-btn" id="dlZH" onclick="setLangMob('zh')">🇨🇳 ZH</button>
+    </div>
+  </div>
+</div>
+
+<!-- BILDIRISHNOMALAR -->
+<div class="notif-panel" id="notifPanel">
+  <div class="np-head"><strong data-t="notif_title">Bildirishnomalar</strong><span class="np-mark" onclick="markAllRead()" data-t="notif_read">O'qildi deb belgilash</span></div>
+  <div id="notifList">
+    <div class="ni unread"><div class="ni-ico r">🎉</div><div class="ni-tx"><strong data-t="n1t">HSK 1 yangi dars qo'shildi!</strong><span data-t="n1s">Bugun • 你好 — Salomlashish darsi</span></div></div>
+    <div class="ni unread"><div class="ni-ico g">📢</div><div class="ni-tx"><strong data-t="n2t">Telegram guruhimizga qo'shiling!</strong><span data-t="n2s">500+ o'quvchi qo'shilgan</span></div></div>
+    <div class="ni"><div class="ni-ico r">🏆</div><div class="ni-tx"><strong data-t="n3t">HSK 2 darslari yangilandi</strong><span data-t="n3s">Kecha • 50 ta yangi so'z</span></div></div>
+  </div>
+  <div class="np-foot"><a href="https://t.me/uzchinalearnchannel" target="_blank" data-t="notif_all">Barcha yangiliklar →</a></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <!-- Pagoda -->
+  <div class="hero-pagoda">
+    <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="430" rx="155" ry="9" fill="rgba(0,0,0,.10)"/>
+      <rect x="50" y="380" width="300" height="38" fill="#8B0000" stroke="#5a0000" stroke-width="1.5" rx="3"/>
+      <rect x="62" y="370" width="276" height="14" fill="#D42B2B" rx="2"/>
+      <rect x="82" y="298" width="236" height="78" fill="#D42B2B" stroke="#5a0000" stroke-width="1.5"/>
+      <rect x="97" y="313" width="38" height="53" fill="#F5A623" stroke="#d4891a" stroke-width="1.5" rx="2"/>
+      <rect x="152" y="313" width="38" height="53" fill="#F5A623" stroke="#d4891a" stroke-width="1.5" rx="2"/>
+      <rect x="207" y="313" width="38" height="53" fill="#F5A623" stroke="#d4891a" stroke-width="1.5" rx="2"/>
+      <rect x="262" y="313" width="38" height="53" fill="#F5A623" stroke="#d4891a" stroke-width="1.5" rx="2"/>
+      <polygon points="58,298 200,268 342,298 342,308 58,308" fill="#8B0000"/>
+      <polygon points="40,298 200,260 360,298 342,298 200,268 58,298" fill="#F5A623" stroke="#d4891a" stroke-width="1"/>
+      <rect x="102" y="228" width="196" height="48" fill="#D42B2B" stroke="#5a0000" stroke-width="1.5"/>
+      <rect x="116" y="240" width="33" height="28" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="163" y="240" width="33" height="28" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="210" y="240" width="33" height="28" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="257" y="240" width="33" height="28" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <polygon points="82,228 200,205 318,228 318,237 82,237" fill="#8B0000"/>
+      <polygon points="64,228 200,196 336,228 318,228 200,205 82,228" fill="#F5A623" stroke="#d4891a" stroke-width="1"/>
+      <rect x="122" y="168" width="156" height="38" fill="#D42B2B" stroke="#5a0000" stroke-width="1.5"/>
+      <rect x="135" y="178" width="28" height="22" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="175" y="178" width="28" height="22" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="215" y="178" width="28" height="22" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="255" y="178" width="28" height="22" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <polygon points="102,168 200,148 298,168 298,176 102,176" fill="#8B0000"/>
+      <polygon points="88,168 200,140 312,168 298,168 200,148 102,168" fill="#F5A623" stroke="#d4891a" stroke-width="1"/>
+      <rect x="142" y="118" width="116" height="33" fill="#D42B2B" stroke="#5a0000" stroke-width="1.5"/>
+      <rect x="154" y="127" width="24" height="20" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="188" y="127" width="24" height="20" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <rect x="222" y="127" width="24" height="20" fill="#F5A623" stroke="#d4891a" stroke-width="1" rx="2"/>
+      <polygon points="122,118 200,100 278,118 278,126 122,126" fill="#8B0000"/>
+      <polygon points="108,118 200,92 292,118 278,118 200,100 122,118" fill="#F5A623" stroke="#d4891a" stroke-width="1"/>
+      <polygon points="162,100 200,68 238,100" fill="#8B0000"/>
+      <polygon points="150,100 200,58 250,100 238,100 200,68 162,100" fill="#F5A623" stroke="#d4891a" stroke-width="1"/>
+      <circle cx="200" cy="53" r="5" fill="#F5A623"/>
+      <line x1="200" y1="48" x2="200" y2="33" stroke="#5a0000" stroke-width="2"/>
+      <polygon points="195,33 200,22 205,33" fill="#D42B2B"/>
+    </svg>
+  </div>
+  <!-- Flag -->
+  <div class="hero-flag">
+    <svg viewBox="0 0 320 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M 320 0 Q 265 55 248 125 Q 230 205 260 285 Q 290 375 244 450 Q 275 468 310 486 L 320 486 L 320 0 Z" fill="#D42B2B" opacity=".86"/>
+      <path d="M 320 22 Q 278 82 265 155 Q 248 238 278 318 Q 304 408 260 472 L 276 484 Q 316 398 290 316 Q 265 228 284 148 Q 306 76 320 32 Z" fill="#b01f1f" opacity=".45"/>
+      <polygon points="95,90 100,105 116,105 103,115 108,130 95,120 82,130 87,115 74,105 90,105" fill="#F5A623" transform="translate(118,28) scale(1.35)"/>
+      <polygon points="0,0 2,6 8,6 3,10 5,16 0,12 -5,16 -3,10 -8,6 -2,6" fill="#F5A623" transform="translate(182,58) scale(.68)"/>
+      <polygon points="0,0 2,6 8,6 3,10 5,16 0,12 -5,16 -3,10 -8,6 -2,6" fill="#F5A623" transform="translate(208,78) scale(.68)"/>
+      <polygon points="0,0 2,6 8,6 3,10 5,16 0,12 -5,16 -3,10 -8,6 -2,6" fill="#F5A623" transform="translate(213,108) scale(.68)"/>
+      <polygon points="0,0 2,6 8,6 3,10 5,16 0,12 -5,16 -3,10 -8,6 -2,6" fill="#F5A623" transform="translate(193,132) scale(.68)"/>
+    </svg>
+  </div>
+  <!-- Clouds -->
+  <div class="hero-cloud hc1"><svg viewBox="0 0 120 50"><path d="M10,40 Q10,20 30,20 Q30,5 55,10 Q75,5 85,20 Q105,20 105,40 Z" fill="white"/></svg></div>
+  <div class="hero-cloud hc2"><svg viewBox="0 0 100 45"><path d="M8,35 Q8,18 25,18 Q25,3 45,8 Q65,3 75,18 Q90,18 90,35 Z" fill="white"/></svg></div>
+  <div class="hero-cloud hc3"><svg viewBox="0 0 140 55"><path d="M12,45 Q12,22 35,22 Q35,5 65,12 Q90,5 105,22 Q128,22 128,45 Z" fill="white"/></svg></div>
+  <div class="hero-cloud hc4"><svg viewBox="0 0 90 42"><path d="M7,35 Q7,17 24,17 Q24,2 43,7 Q60,2 70,17 Q83,17 83,35 Z" fill="white"/></svg></div>
+  <!-- Lanterns -->
+  <div class="hero-lantern hl1">
+    <svg viewBox="0 0 55 115" xmlns="http://www.w3.org/2000/svg">
+      <line x1="27" y1="0" x2="27" y2="22" stroke="#5a0000" stroke-width="1.5"/>
+      <ellipse cx="27" cy="52" rx="21" ry="30" fill="#D42B2B" stroke="#8B0000" stroke-width="1.5"/>
+      <rect x="19" y="21" width="16" height="5" fill="#F5A623" rx="2"/>
+      <rect x="19" y="78" width="16" height="5" fill="#F5A623" rx="2"/>
+      <line x1="27" y1="83" x2="27" y2="105" stroke="#5a0000" stroke-width="1.5"/>
+      <circle cx="27" cy="108" r="2.5" fill="#F5A623"/>
+      <path d="M16,37 Q27,50 38,37 M16,52 Q27,65 38,52 M16,67 Q27,80 38,67" stroke="#F5A623" stroke-width=".8" fill="none" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="hero-lantern hl2">
+    <svg viewBox="0 0 55 115" xmlns="http://www.w3.org/2000/svg">
+      <line x1="27" y1="0" x2="27" y2="22" stroke="#5a0000" stroke-width="1.5"/>
+      <ellipse cx="27" cy="52" rx="21" ry="30" fill="#D42B2B" stroke="#8B0000" stroke-width="1.5"/>
+      <rect x="19" y="21" width="16" height="5" fill="#F5A623" rx="2"/>
+      <rect x="19" y="78" width="16" height="5" fill="#F5A623" rx="2"/>
+      <line x1="27" y1="83" x2="27" y2="105" stroke="#5a0000" stroke-width="1.5"/>
+      <circle cx="27" cy="108" r="2.5" fill="#F5A623"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <h1 data-t="hero_title">Xitoy tilini professional tarzda o'rganing!</h1>
+    <div class="hero-cn">你好！Nǐ hǎo!</div>
+    <div class="hsk-row" id="kurslar">
+      <a class="hsk-card red" href="#" onclick="openHsk(1,event)"><div class="hsk-ico">学</div><div class="hsk-lbl">HSK</div><div class="hsk-n">1</div><div class="hsk-t" data-t="hsk1">Boshlang'ich</div></a>
+      <a class="hsk-card gold" href="#" onclick="openHsk(2,event)"><div class="hsk-ico">🏯</div><div class="hsk-lbl">HSK</div><div class="hsk-n">2</div><div class="hsk-t" data-t="hsk2">Boshlang'ich+</div></a>
+      <a class="hsk-card" href="#" onclick="openHsk(3,event)"><div class="hsk-ico">🏯</div><div class="hsk-lbl">HSK</div><div class="hsk-n">3</div><div class="hsk-t" data-t="hsk3">O'rta</div></a>
+      <a class="hsk-card red" href="#" onclick="openHsk(4,event)"><div class="hsk-ico">🏯</div><div class="hsk-lbl">HSK</div><div class="hsk-n">4</div><div class="hsk-t" data-t="hsk4">O'rta+</div></a>
+      <a class="hsk-card gold" href="#" onclick="openHsk(5,event)"><div class="hsk-ico">🏯</div><div class="hsk-lbl">HSK</div><div class="hsk-n">5</div><div class="hsk-t" data-t="hsk5">Yuqori</div></a>
+      <a class="hsk-card" href="#" onclick="openHsk(6,event)"><div class="hsk-ico">🏯</div><div class="hsk-lbl">HSK</div><div class="hsk-n">6</div><div class="hsk-t" data-t="hsk6">Yuqori+</div></a>
+    </div>
+    <p class="hero-note" data-t="hero_note">Namuna darsni ko'rib chiqing, davomi <a href="https://t.me/uzchinalearnchannel" target="_blank">Telegram</a> guruhda davom etadi!</p>
+  </div>
+</section>
+
+<!-- HSK DETAIL -->
+<div class="hsk-detail-wrap" id="hsk-detail"><div class="dbox" id="hsk-detail-box"></div></div>
+
+<!-- AFZALLIKLAR (4 ta — tabiiy ko'rinishda) -->
+<section class="adv-sec" id="afzalliklar">
+  <h2 class="adv-sec-title">🌟 <span data-t="adv_title">Nima uchun UzChina Learn?</span></h2>
+  <p class="adv-sec-sub" data-t="adv_subtitle">Platformamizning asosiy afzalliklari</p>
+  <div class="adv-cards">
+    <div class="adv-card">
+      <div class="adv-icon">🎓</div>
+      <h3 data-t="adv1_title">Professional O'qituvchilar</h3>
+      <p data-t="adv1_desc">Xitoyda tahsil olgan tajribali o'qituvchilarimiz sifatli ta'lim beradi</p>
+      <span class="adv-tag" data-t="adv_tag1">Tajribali</span>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">📱</div>
+      <h3 data-t="adv3_title">Telegram Orqali O'rganish</h3>
+      <p data-t="adv3_desc">Qulay Telegram platformasi orqali istalgan vaqtda, istalgan joyda o'rganing</p>
+      <span class="adv-tag" data-t="adv_tag3">Qulay</span>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">✏️</div>
+      <h3 data-t="adv5_title">Interaktiv Mashqlar</h3>
+      <p data-t="adv5_desc">Testlar, mashqlar va adabiyot orqali amaliy ko'nikmalarni rivojlantiring</p>
+      <span class="adv-tag" data-t="adv_tag5">Amaliy</span>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">💎</div>
+      <h3 data-t="adv6_title">Bepul Namuna Darslar</h3>
+      <p data-t="adv6_desc">Har bir daraja uchun bepul namuna darslar — sifatni baholang</p>
+      <span class="adv-tag" data-t="adv_tag6">Bepul</span>
+    </div>
+  </div>
+</section>
+
+<!-- DARS KARTALARI -->
+<section class="sec" id="darslar">
+  <h2 class="sec-title">📚 <span data-t="cards_title">Namuna Darslar</span></h2>
+  <div class="cards-grid">
+    <!-- KARTA 1: Xitoy tili -->
+    <div class="card">
+      <div class="ch red"><div class="ch-ico">📖</div><div class="ch-tx"><strong data-t="c1_title">Xitoy tili</strong><span data-t="c1_sub">Namuna dars</span></div></div>
+      <div class="cb">
+        <div class="prev-box">
+          <div class="prev-char">你</div>
+          <div class="prev-pin">nǐ</div>
+          <div class="prev-mean" data-t="you">sen, siz</div>
+        </div>
+        <p style="font-size:11px;color:var(--tl);text-align:center;" data-t="c1_desc">Asosiy so'zlar va jumlalar</p>
+      </div>
+      <div class="cc">
+        <div class="tg-note">
+          <svg class="tg-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.883 13.99l-2.958-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+          <span data-t="tg_continue">Davomi Telegram guruhda!</span>
+        </div>
+        <button class="btn or" onclick="openDetail('til')" data-t="watch_btn">▶ Namuna darsni ko'rish</button>
+        <a href="https://t.me/uzchina_til_darslari" target="_blank" class="btn red" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      </div>
+    </div>
+    <!-- KARTA 2: Adabiyot -->
+    <div class="card">
+      <div class="ch gold"><div class="ch-ico">📜</div><div class="ch-tx"><strong data-t="c2_title">Xitoy tili adabiyoti</strong><span data-t="c2_sub">Namuna dars</span></div></div>
+      <div class="cb">
+        <div class="prev-box">
+          <div class="prev-poem-title" style="font-family:'Noto Sans SC',sans-serif;">静夜思</div>
+          <div class="prev-poem">床前明月光，<br>疑是地上霜，<br>举头望明月，<br>低头思故乡。</div>
+        </div>
+        <p style="font-size:11px;color:var(--tl);text-align:center;" data-t="c2_desc">Li Bai — She'r va tarjima</p>
+      </div>
+      <div class="cc">
+        <div class="tg-note">
+          <svg class="tg-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.883 13.99l-2.958-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+          <span data-t="tg_continue">Davomi Telegram guruhda!</span>
+        </div>
+        <button class="btn og" onclick="openDetail('ada')" data-t="watch_btn">▶ Namuna darsni ko'rish</button>
+        <a href="https://t.me/uzchina_adabiyot" target="_blank" class="btn gold" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      </div>
+    </div>
+    <!-- KARTA 3: Mashqlar -->
+    <div class="card" id="mashqlar">
+      <div class="ch red"><div class="ch-ico">✏️</div><div class="ch-tx"><strong data-t="c3_title">Mashqlar</strong><span data-t="c3_sub">Namuna dars</span></div></div>
+      <div class="cb">
+        <div class="prev-box" style="text-align:left;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:7px;" data-t="which_correct">Qaysi biri to'g'ri?</div>
+          <div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><div style="width:19px;height:19px;background:var(--red);color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">A</div><span style="font-family:'Noto Sans SC',sans-serif;font-size:11px;">你好吗？</span></div>
+          <div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><div style="width:19px;height:19px;background:var(--gold);color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">B</div><span style="font-family:'Noto Sans SC',sans-serif;font-size:11px;">你叫什么名字？</span></div>
+          <div style="display:flex;align-items:center;gap:6px;padding:3px 0;"><div style="width:19px;height:19px;background:#e5e7eb;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">C</div><span style="font-family:'Noto Sans SC',sans-serif;font-size:11px;">你是哪里人？</span></div>
+        </div>
+        <p style="font-size:11px;color:var(--tl);text-align:center;" data-t="c3_desc">Interaktiv savol-javob mashqi</p>
+      </div>
+      <div class="cc">
+        <div class="tg-note">
+          <svg class="tg-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.883 13.99l-2.958-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+          <span data-t="tg_continue">Davomi Telegram guruhda!</span>
+        </div>
+        <button class="btn or" onclick="openDetail('mashq')" data-t="watch_btn">▶ Namuna darsni ko'rish</button>
+        <a href="https://t.me/uzchina_mashqlar" target="_blank" class="btn red" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      </div>
+    </div>
+    <!-- KARTA 4: Testlar -->
+    <div class="card" id="testlar">
+      <div class="ch gold"><div class="ch-ico">📋</div><div class="ch-tx"><strong data-t="c4_title">Testlar</strong><span data-t="c4_sub">Namuna dars</span></div></div>
+      <div class="cb">
+        <div class="prev-box" style="text-align:left;">
+          <div style="font-size:11px;font-weight:700;margin-bottom:7px;" data-t="test_q_prev">"中国" so'zining ma'nosi?</div>
+          <div style="display:flex;align-items:center;gap:6px;padding:2px 0;font-size:11px;"><div style="width:19px;height:19px;background:#e5e7eb;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">A</div><span data-t="t_xitoy">Xitoy</span></div>
+          <div style="display:flex;align-items:center;gap:6px;padding:2px 0;font-size:11px;"><div style="width:19px;height:19px;background:#e5e7eb;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">B</div><span data-t="t_xitoylik">Xitoylik</span></div>
+          <div style="display:flex;align-items:center;gap:6px;padding:2px 4px;background:rgba(245,166,35,.12);border-radius:6px;font-size:11px;"><div style="width:19px;height:19px;background:var(--gold);color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">C</div><span data-t="t_xitoy_til">Xitoy tili</span><span style="margin-left:auto;">✅</span></div>
+        </div>
+        <p style="font-size:11px;color:var(--tl);text-align:center;" data-t="c4_desc">3 savollik mini-test</p>
+      </div>
+      <div class="cc">
+        <div class="tg-note">
+          <svg class="tg-svg" viewBox="0 0 24 24" fill="#2AABEE"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.883 13.99l-2.958-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+          <span data-t="tg_continue">Davomi Telegram guruhda!</span>
+        </div>
+        <button class="btn og" onclick="openDetail('test')" data-t="watch_btn">▶ Namuna darsni ko'rish</button>
+        <a href="https://t.me/uzchina_testlar" target="_blank" class="btn gold" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL: TIL -->
+<div class="detail" id="d-til">
+  <div class="dbox">
+    <div class="dh red"><div class="dh-l"><div class="dh-ico">📖</div><div><h2 data-t="d_til_title">Xitoy tili — Namuna Dars</h2><p data-t="d_til_sub">HSK 1 • Asosiy so'zlar</p></div></div><button class="xbtn" onclick="closeDetail('til')">✕</button></div>
+    <div class="db">
+      <div class="tip"><strong>📌 </strong><span data-t="d_til_tip">Bugungi dars: Eng ko'p ishlatiladigan salomlashish so'zlari.</span></div>
+      <span class="lr" data-t="words_lbl">SO'ZLAR</span>
+      <div class="chars-g">
+        <div class="char-it"><div class="ch-big">你</div><div><div class="ch-p">nǐ</div><div class="ch-m" data-t="you">Sen / Siz</div><div class="ch-e">你好 — Salom</div></div></div>
+        <div class="char-it"><div class="ch-big">我</div><div><div class="ch-p">wǒ</div><div class="ch-m" data-t="me">Men</div><div class="ch-e">我是 — Men...</div></div></div>
+        <div class="char-it"><div class="ch-big">他</div><div><div class="ch-p">tā</div><div class="ch-m" data-t="he">U (erkak)</div><div class="ch-e">他叫 — Uning ismi</div></div></div>
+        <div class="char-it"><div class="ch-big">好</div><div><div class="ch-p">hǎo</div><div class="ch-m" data-t="good">Yaxshi</div><div class="ch-e">你好！— Salom!</div></div></div>
+      </div>
+      <div class="div"></div>
+      <span class="lr" data-t="sentences_lbl">JUMLALAR</span>
+      <div class="sent-l" style="margin-top:10px;">
+        <div class="sent"><div class="s-cn">你好！</div><div class="s-tr">Nǐ hǎo — <span data-t="s_hello">Salom!</span></div></div>
+        <div class="sent"><div class="s-cn">你好吗？</div><div class="s-tr">Nǐ hǎo ma — <span data-t="s_howare">Yaxshimisiz?</span></div></div>
+        <div class="sent"><div class="s-cn">我很好。</div><div class="s-tr">Wǒ hěn hǎo — <span data-t="s_iamfine">Men yaxshiman.</span></div></div>
+        <div class="sent"><div class="s-cn">谢谢！</div><div class="s-tr">Xièxie — <span data-t="s_thanks">Rahmat!</span></div></div>
+        <div class="sent"><div class="s-cn">再见！</div><div class="s-tr">Zàijiàn — <span data-t="s_bye">Xayr!</span></div></div>
+      </div>
+      <div class="tip"><strong>💡 </strong><span data-t="d_til_note">Xitoy tilida 4 ta ton bor. To'liq darslar uchun Telegramga qo'shiling!</span></div>
+    </div>
+    <div class="dcta">
+      <a href="https://t.me/uzchina_til_darslari" target="_blank" class="btn red" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      <button class="btn or" onclick="closeDetail('til')" data-t="close_btn">✕ Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: ADABIYOT -->
+<div class="detail" id="d-ada">
+  <div class="dbox">
+    <div class="dh gold"><div class="dh-l"><div class="dh-ico">📜</div><div><h2 data-t="d_ada_title">Xitoy adabiyoti — Namuna Dars</h2><p data-t="d_ada_sub">Tang davri • Li Bai</p></div></div><button class="xbtn" onclick="closeDetail('ada')">✕</button></div>
+    <div class="db">
+      <div class="tip gold"><strong>📌 </strong><span data-t="d_ada_tip">Li Bai ning mashhur "Tun xayoli" she'ri.</span></div>
+      <div class="poem-c">
+        <div class="poem-tit">静夜思</div>
+        <div class="poem-sub" data-t="poem_sub">Jìng yè sī — "Tun sukutidagi xayollar" · Li Bai</div>
+        <div class="poem-ln">床前明月光，<br>疑是地上霜，<br>举头望明月，<br>低头思故乡。</div>
+        <div class="poem-tr" data-t="poem_trans">Chuáng qián — To'shak oldida oy nuri,<br>Yí shì — Yerda qor yotganday,<br>Jǔ tóu — Bosh ko'tarib oyga qaradim,<br>Dī tóu — Vatanimni sog'indim.</div>
+      </div>
+      <span class="lg" data-t="vocab_lbl">LEKSIKA</span>
+      <div class="vocab-g" style="margin-top:9px;">
+        <div class="voc"><div class="vc">月</div><div class="vp">yuè</div><div class="vm" data-t="moon">Oy</div></div>
+        <div class="voc"><div class="vc">霜</div><div class="vp">shuāng</div><div class="vm" data-t="frost">Qirov</div></div>
+        <div class="voc"><div class="vc">故乡</div><div class="vp">gùxiāng</div><div class="vm" data-t="homeland">Vatan</div></div>
+        <div class="voc"><div class="vc">明</div><div class="vp">míng</div><div class="vm" data-t="bright">Yorqin</div></div>
+        <div class="voc"><div class="vc">思</div><div class="vp">sī</div><div class="vm" data-t="miss">Sog'inish</div></div>
+        <div class="voc"><div class="vc">床</div><div class="vp">chuáng</div><div class="vm" data-t="bed">To'shak</div></div>
+      </div>
+      <div class="tip gold"><strong>💡 </strong><span data-t="d_ada_note">Bu she'r 726-yilda yozilgan. Xitoy maktab dasturida o'qitiladi.</span></div>
+    </div>
+    <div class="dcta">
+      <a href="https://t.me/uzchina_adabiyot" target="_blank" class="btn gold" data-t="tg_join">📲 Telegram guruhga qo'shilish</a>
+      <button class="btn og" onclick="closeDetail('ada')" data-t="close_btn">✕ Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: MASHQ -->
+<div class="detail" id="d-mashq">
+  <div class="dbox">
+    <div class="dh red"><div class="dh-l"><div class="dh-ico">✏️</div><div><h2 data-t="d_mash_title">Mashqlar — Namuna Dars</h2><p data-t="d_mash_sub">HSK 1 • Salomlashish iboralari</p></div></div><button class="xbtn" onclick="closeDetail('mashq')">✕</button></div>
+    <div class="db">
+      <div class="tip"><strong>📌 </strong><span data-t="d_mash_tip">To'g'ri javobni tanlang!</span></div>
+      <div class="quiz-w">
+        <div class="qq" data-t="q_text">❓ "Siz qayerdan?" jumlasining xitoycha tarjimasi qaysi?</div>
+        <div class="q-opts" id="qOpts">
+          <div class="qo" onclick="checkQ(this,false)"><div class="ql">A</div><span style="font-family:'Noto Sans SC',sans-serif;">你好吗？</span></div>
+          <div class="qo" onclick="checkQ(this,false)"><div class="ql">B</div><span style="font-family:'Noto Sans SC',sans-serif;">你叫什么名字？</span></div>
+          <div class="qo" onclick="checkQ(this,true)"><div class="ql">C</div><span style="font-family:'Noto Sans SC',sans-serif;">你是哪里人？</span></div>
+        </div>
+        <div class="qres ok" id="qOk" style="display:none;" data-t="q_ok">✅ To'g'ri! 你是哪里人？ = "Siz qayerdan?"</div>
+        <div class="qres bad" id="qBad" style="display:none;" data-t="q_bad">❌ Noto'g'ri! To'g'ri: C — 你是哪里人？</div>
+        <button class="rbtn" onclick="resetQ()" data-t="retry">🔄 Qayta urinish</button>
+        <div class="div"></div>
+        <div class="tip" style="margin-bottom:0;font-size:12px;"><strong>📚 </strong>你好吗？=Yaxshimisiz? &nbsp;|&nbsp; 你叫什么名字？=Ismingiz? &nbsp;|&nbsp; 你是哪里人？=Qayerdan? ✅</div>
+      </div>
+    </div>
+    <div class="dcta">
+      <a href="https://t.me/uzchina_mashqlar" target="_blank" class="btn red" data-t="tg_more_ex">📲 Ko'proq mashqlar — Telegram</a>
+      <button class="btn or" onclick="closeDetail('mashq')" data-t="close_btn">✕ Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL: TEST -->
+<div class="detail" id="d-test">
+  <div class="dbox">
+    <div class="dh gold"><div class="dh-l"><div class="dh-ico">📋</div><div><h2 data-t="d_test_title">Testlar — Namuna Dars</h2><p data-t="d_test_sub">3 savollik mini-test</p></div></div><button class="xbtn" onclick="closeDetail('test')">✕</button></div>
+    <div class="db">
+      <div class="tip gold"><strong>📌 </strong><span data-t="d_test_tip">Har bir savolga javob bering!</span></div>
+      <div class="test-w">
+        <div class="t-prog"><div class="t-dot" id="td0"></div><div class="t-dot" id="td1"></div><div class="t-dot" id="td2"></div></div>
+        <div id="tContent"></div>
+        <div class="t-nav">
+          <button class="btn gold" id="bCheck" onclick="checkTest()" style="width:auto;padding:9px 22px;" data-t="check_btn">✔ Tekshirish</button>
+          <button class="btn og" id="bNext" onclick="nextTest()" style="display:none;width:auto;padding:9px 22px;"></button>
+        </div>
+      </div>
+    </div>
+    <div class="dcta">
+      <a href="https://t.me/uzchina_testlar" target="_blank" class="btn gold" data-t="tg_more_test">📲 Ko'proq testlar — Telegram</a>
+      <button class="btn og" onclick="closeDetail('test')" data-t="close_btn">✕ Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="aloqa">
+  <a href="https://t.me/uzchinalearnchannel" target="_blank" class="fsoc"><div class="si tg"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.883 13.99l-2.958-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg></div><div class="st"><strong>Telegram</strong><span data-t="tg_group">Guruhimiz</span></div></a>
+  <a href="https://instagram.com/uzchina.learn" target="_blank" class="fsoc"><div class="si ig"><svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><div class="st"><strong>Instagram</strong><span>@uzchina.learn</span></div></a>
+  <a href="https://youtube.com/@UzChinaLearn" target="_blank" class="fsoc"><div class="si yt"><svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div><div class="st"><strong>YouTube</strong><span>UzChina Learn</span></div></a>
+  <a href="https://facebook.com/UzChinaLearn" target="_blank" class="fsoc"><div class="si fb"><svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div><div class="st"><strong>Facebook</strong><span>UzChina Learn</span></div></a>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div class="adm-ov" id="admOv" onclick="admOutside(event)">
+  <div class="adm-modal" id="admModal">
+    <div class="adm-hd"><h2>🛠️ Admin Panel</h2><button class="adm-close" onclick="closeAdmin()">✕</button></div>
+    <div class="adm-tabs">
+      <div class="atab active" onclick="aTab('stats',this)">📊 Statistika</div>
+      <div class="atab" onclick="aTab('visitors',this)">👥 Foydalanuvchilar</div>
+      <div class="atab" onclick="aTab('links',this)">🔗 Havolalar</div>
+      <div class="atab" onclick="aTab('notifs',this)">🔔 Bildirishnomalar</div>
+    </div>
+    <div class="adm-body">
+      <!-- STATS -->
+      <div class="atc active" id="atc-stats">
+        <div class="stat-g">
+          <div class="stat-c"><div class="sn" id="stTotal">0</div><div class="sl">Jami tashriflar</div></div>
+          <div class="stat-c gold"><div class="sn" id="stToday">0</div><div class="sl">Bugun</div></div>
+          <div class="stat-c green"><div class="sn" id="stOnline">1</div><div class="sl">Hozir onlayn</div></div>
+        </div>
+        <div style="background:var(--cream);border-radius:12px;padding:14px;margin-bottom:14px;">
+          <strong style="font-size:13px;">📱 Qurilma turi</strong>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <div style="flex:1;background:white;border-radius:9px;padding:11px;text-align:center;"><div style="font-size:20px;">📱</div><div style="font-size:17px;font-weight:800;color:var(--red);" id="stMob">0%</div><div style="font-size:10px;color:var(--tl);">Mobil</div></div>
+            <div style="flex:1;background:white;border-radius:9px;padding:11px;text-align:center;"><div style="font-size:20px;">🖥️</div><div style="font-size:17px;font-weight:800;color:var(--gold-dark);" id="stDesk">0%</div><div style="font-size:10px;color:var(--tl);">Desktop</div></div>
+          </div>
+        </div>
+        <div style="background:var(--cream);border-radius:12px;padding:14px;">
+          <strong style="font-size:13px;">🌍 Tillar bo'yicha</strong>
+          <div id="langStat" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <!-- VISITORS -->
+      <div class="atc" id="atc-visitors">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:14px;">So'nggi tashriflar</strong>
+          <button onclick="clearV()" style="padding:5px 12px;background:#fee2e2;color:var(--red);border:none;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;">🗑️ Tozalash</button>
+        </div>
+        <div class="tw"><table><thead><tr><th>#</th><th>Vaqt</th><th>Til</th><th>Qurilma</th><th>Sahifa</th></tr></thead><tbody id="vList"></tbody></table></div>
+      </div>
+      <!-- LINKS -->
+      <div class="atc" id="atc-links">
+        <p style="font-size:12px;color:var(--tl);margin-bottom:14px;">Havolalarni o'zgartiring va saqlang.</p>
+        <div class="ll">
+          <div class="li"><span class="ll-lbl">📱 Telegram:</span><input id="lnk_tg" value="https://t.me/uzchinalearnchannel"><button class="sl-btn" onclick="saveL('tg')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">📖 Til darslari:</span><input id="lnk_til" value="https://t.me/uzchina_til_darslari"><button class="sl-btn" onclick="saveL('til')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">📜 Adabiyot:</span><input id="lnk_ada" value="https://t.me/uzchina_adabiyot"><button class="sl-btn" onclick="saveL('ada')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">✏️ Mashqlar:</span><input id="lnk_mash" value="https://t.me/uzchina_mashqlar"><button class="sl-btn" onclick="saveL('mash')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">📋 Testlar:</span><input id="lnk_test" value="https://t.me/uzchina_testlar"><button class="sl-btn" onclick="saveL('test')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">🌐 Tarjimon:</span><input id="lnk_tarj" value="https://t.me/uzchina_tarjimon"><button class="sl-btn" onclick="saveL('tarj')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">📸 Instagram:</span><input id="lnk_ig" value="https://instagram.com/uzchina.learn"><button class="sl-btn" onclick="saveL('ig')">Saqlash</button></div>
+          <div class="li"><span class="ll-lbl">▶️ YouTube:</span><input id="lnk_yt" value="https://youtube.com/@UzChinaLearn"><button class="sl-btn" onclick="saveL('yt')">Saqlash</button></div>
+        </div>
+      </div>
+      <!-- NOTIFS -->
+      <div class="atc" id="atc-notifs">
+        <p style="font-size:12px;color:var(--tl);margin-bottom:14px;">Yangi bildirishnoma qo'shing.</p>
+        <div class="aform">
+          <div class="frow">
+            <div class="fg"><label>Emoji</label><input id="nEmoji" value="🎉" maxlength="4"></div>
+            <div class="fg"><label>Rang</label><select id="nColor"><option value="r">Qizil</option><option value="g">Sariq</option></select></div>
+          </div>
+          <div class="fg"><label>Sarlavha</label><input id="nTitle" placeholder="Bildirishnoma sarlavhasi"></div>
+          <div class="fg"><label>Matn</label><input id="nText" placeholder="Qisqa matn"></div>
+          <button class="asave" onclick="addNotif()">➕ Qo'shish</button>
+        </div>
+        <div style="height:1px;background:rgba(0,0,0,.07);margin:16px 0;"></div>
+        <div id="notifAdmList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== TRANSLATIONS =====
+var T={
+  uz:{subtitle:"Xitoy tilini oson va qiziqarli o'rganing!",nav_home:"Bosh sahifa",nav_courses:"Kurslar",nav_adv:"Afzalliklar",nav_lit:"Adabiyot",nav_ex:"Mashqlar",nav_test:"Testlar",nav_contact:"Aloqa",tarjimon:"Tarjimonlik xizmati",search:"Qidiruv...",hero_title:"Xitoy tilini professional tarzda o'rganing!",hero_note:"Namuna darsni ko'rib chiqing, davomi Telegram guruhda davom etadi!",hsk1:"Boshlang'ich",hsk2:"Boshlang'ich+",hsk3:"O'rta",hsk4:"O'rta+",hsk5:"Yuqori",hsk6:"Yuqori+",adv_title:"Nima uchun UzChina Learn?",adv_subtitle:"Platformamizning asosiy afzalliklari",adv1_title:"Professional O'qituvchilar",adv1_desc:"Xitoyda tahsil olgan tajribali o'qituvchilarimiz sifatli ta'lim beradi",adv_tag1:"Tajribali",adv3_title:"Telegram Orqali O'rganish",adv3_desc:"Qulay Telegram platformasi orqali istalgan vaqtda o'rganing",adv_tag3:"Qulay",adv5_title:"Interaktiv Mashqlar",adv5_desc:"Testlar va adabiyot orqali amaliy ko'nikmalarni rivojlantiring",adv_tag5:"Amaliy",adv6_title:"Bepul Namuna Darslar",adv6_desc:"Har bir daraja uchun bepul namuna darslar",adv_tag6:"Bepul",cards_title:"Namuna Darslar",c1_title:"Xitoy tili",c1_sub:"Namuna dars",c1_desc:"Asosiy so'zlar va jumlalar",c2_title:"Xitoy tili adabiyoti",c2_sub:"Namuna dars",c2_desc:"Li Bai — She'r va tarjima",c3_title:"Mashqlar",c3_sub:"Namuna dars",c3_desc:"Interaktiv savol-javob mashqi",c4_title:"Testlar",c4_sub:"Namuna dars",c4_desc:"3 savollik mini-test",tg_continue:"Davomi Telegram guruhda!",watch_btn:"▶ Namuna darsni ko'rish",tg_join:"📲 Telegram guruhga qo'shilish",close_btn:"✕ Yopish",tg_group:"Guruhimiz",which_correct:"Qaysi biri to'g'ri?",test_q_prev:'"中国" so\'zining ma\'nosi?',t_xitoy:"Xitoy",t_xitoylik:"Xitoylik",t_xitoy_til:"Xitoy tili",notif_title:"Bildirishnomalar",notif_read:"O'qildi deb belgilash",notif_all:"Barcha yangiliklar →",n1t:"HSK 1 yangi dars qo'shildi!",n1s:"Bugun • 你好 — Salomlashish darsi",n2t:"Telegram guruhimizga qo'shiling!",n2s:"500+ o'quvchi qo'shilgan",n3t:"HSK 2 darslari yangilandi",n3s:"Kecha • 50 ta yangi so'z",words_lbl:"SO'ZLAR",sentences_lbl:"JUMLALAR",vocab_lbl:"LEKSIKA",you:"Sen/Siz",me:"Men",he:"U (erkak)",good:"Yaxshi",moon:"Oy",frost:"Qirov",homeland:"Vatan",bright:"Yorqin",miss:"Sog'inish",bed:"To'shak",d_til_title:"Xitoy tili — Namuna Dars",d_til_sub:"HSK 1 • Asosiy so'zlar",d_til_tip:"Eng ko'p ishlatiladigan salomlashish so'zlari.",d_til_note:"4 ta ton bor. To'liq darslar uchun Telegramga!",s_hello:"Salom!",s_howare:"Yaxshimisiz?",s_iamfine:"Men yaxshiman.",s_thanks:"Rahmat!",s_bye:"Xayr!",d_ada_title:"Xitoy adabiyoti — Namuna Dars",d_ada_sub:"Tang davri • Li Bai",d_ada_tip:"Li Bai ning mashhur 'Tun xayoli' she'ri.",poem_sub:"Jìng yè sī — 'Tun sukutidagi xayollar' · Li Bai",poem_trans:"Chuáng qián — To'shak oldida oy nuri,<br>Yí shì — Yerda qor yotganday,<br>Jǔ tóu — Bosh ko'tarib oyga qaradim,<br>Dī tóu — Vatanimni sog'indim.",d_ada_note:"726-yilda yozilgan. Xitoy maktab dasturida o'qitiladi.",d_mash_title:"Mashqlar — Namuna Dars",d_mash_sub:"HSK 1 • Salomlashish iboralari",d_mash_tip:"To'g'ri javobni tanlang!",q_text:'❓ "Siz qayerdan?" ning xitoycha tarjimasi?',q_ok:'✅ To\'g\'ri! 你是哪里人？ = "Siz qayerdan?"',q_bad:"❌ Noto'g'ri! To'g'ri: C — 你是哪里人？",retry:"🔄 Qayta urinish",tg_more_ex:"📲 Ko'proq mashqlar — Telegram",d_test_title:"Testlar — Namuna Dars",d_test_sub:"3 savollik mini-test",d_test_tip:"Har bir savolga javob bering!",check_btn:"✔ Tekshirish",tg_more_test:"📲 Ko'proq testlar — Telegram"},
+  ru:{subtitle:"Учите китайский легко и интересно!",nav_home:"Главная",nav_courses:"Курсы",nav_adv:"Преимущества",nav_lit:"Литература",nav_ex:"Упражнения",nav_test:"Тесты",nav_contact:"Контакты",tarjimon:"Услуги переводчика",search:"Поиск...",hero_title:"Учите китайский профессионально!",hero_note:"Посмотрите пробный урок, продолжение в Telegram!",hsk1:"Начальный",hsk2:"Начальный+",hsk3:"Средний",hsk4:"Средний+",hsk5:"Высокий",hsk6:"Высокий+",adv_title:"Почему UzChina Learn?",adv_subtitle:"Основные преимущества платформы",adv1_title:"Профессиональные учителя",adv1_desc:"Опытные преподаватели, обучавшиеся в Китае",adv_tag1:"Опытные",adv3_title:"Обучение через Telegram",adv3_desc:"Учитесь в любое время через удобный Telegram",adv_tag3:"Удобно",adv5_title:"Интерактивные упражнения",adv5_desc:"Тесты и литература для развития навыков",adv_tag5:"Практика",adv6_title:"Бесплатные пробные уроки",adv6_desc:"Пробные уроки для каждого уровня",adv_tag6:"Бесплатно",cards_title:"Пробные уроки",c1_title:"Китайский язык",c1_sub:"Пробный урок",c1_desc:"Основные слова и предложения",c2_title:"Китайская литература",c2_sub:"Пробный урок",c2_desc:"Ли Бай — Стихотворение и перевод",c3_title:"Упражнения",c3_sub:"Пробный урок",c3_desc:"Интерактивные задания",c4_title:"Тесты",c4_sub:"Пробный урок",c4_desc:"Мини-тест из 3 вопросов",tg_continue:"Продолжение в Telegram!",watch_btn:"▶ Посмотреть пробный урок",tg_join:"📲 Вступить в Telegram",close_btn:"✕ Закрыть",tg_group:"Наша группа",which_correct:"Что правильно?",test_q_prev:'Что означает "中国"?',t_xitoy:"Китай",t_xitoylik:"Китаец",t_xitoy_til:"Китайский",notif_title:"Уведомления",notif_read:"Отметить прочитанным",notif_all:"Все новости →",n1t:"Новый урок HSK 1!",n1s:"Сегодня • Урок приветствия",n2t:"Присоединяйтесь к нам!",n2s:"500+ учеников уже вступили",n3t:"Уроки HSK 2 обновлены",n3s:"Вчера • 50 новых слов",words_lbl:"СЛОВА",sentences_lbl:"ПРЕДЛОЖЕНИЯ",vocab_lbl:"СЛОВАРЬ",you:"Ты/Вы",me:"Я",he:"Он",good:"Хорошо",moon:"Луна",frost:"Иней",homeland:"Родина",bright:"Яркий",miss:"Скучать",bed:"Кровать",d_til_title:"Китайский язык — Пробный урок",d_til_sub:"HSK 1 • Базовые слова",d_til_tip:"Самые распространённые слова приветствия.",d_til_note:"4 тона. Присоединяйтесь к нашему Telegram!",s_hello:"Привет!",s_howare:"Как дела?",s_iamfine:"Я хорошо.",s_thanks:"Спасибо!",s_bye:"Пока!",d_ada_title:"Китайская литература — Пробный урок",d_ada_sub:"Эпоха Тан • Ли Бай",d_ada_tip:"Знаменитое стихотворение Ли Бая.",poem_sub:"Jìng yè sī — 'Мысли тихой ночи' · Ли Бай",poem_trans:"Chuáng qián — Лунный свет перед кроватью,<br>Yí shì — Казалось, иней на земле,<br>Jǔ tóu — Поднял голову к луне,<br>Dī tóu — Вспомнил родину.",d_ada_note:"Написано в 726 году. В школьной программе.",d_mash_title:"Упражнения — Пробный урок",d_mash_sub:"HSK 1 • Фразы приветствия",d_mash_tip:"Выберите правильный ответ!",q_text:"❓ Как 'Вы откуда?' по-китайски?",q_ok:"✅ Правильно! 你是哪里人？",q_bad:"❌ Неверно! Правильный ответ: C",retry:"🔄 Попробовать снова",tg_more_ex:"📲 Больше упражнений в Telegram",d_test_title:"Тесты — Пробный урок",d_test_sub:"Мини-тест из 3 вопросов",d_test_tip:"Ответьте на каждый вопрос!",check_btn:"✔ Проверить",tg_more_test:"📲 Больше тестов в Telegram"},
+  en:{subtitle:"Learn Chinese easily and interestingly!",nav_home:"Home",nav_courses:"Courses",nav_adv:"Advantages",nav_lit:"Literature",nav_ex:"Exercises",nav_test:"Tests",nav_contact:"Contact",tarjimon:"Translation Services",search:"Search...",hero_title:"Learn Chinese professionally!",hero_note:"Check out the sample lesson, continued in Telegram!",hsk1:"Beginner",hsk2:"Beginner+",hsk3:"Intermediate",hsk4:"Intermediate+",hsk5:"Advanced",hsk6:"Advanced+",adv_title:"Why UzChina Learn?",adv_subtitle:"Main advantages of our platform",adv1_title:"Professional Teachers",adv1_desc:"Experienced teachers educated in China",adv_tag1:"Experienced",adv3_title:"Learn via Telegram",adv3_desc:"Learn anytime, anywhere via Telegram",adv_tag3:"Convenient",adv5_title:"Interactive Exercises",adv5_desc:"Tests and literature to develop your skills",adv_tag5:"Practical",adv6_title:"Free Sample Lessons",adv6_desc:"Free sample lessons for every level",adv_tag6:"Free",cards_title:"Sample Lessons",c1_title:"Chinese Language",c1_sub:"Sample lesson",c1_desc:"Basic words and sentences",c2_title:"Chinese Literature",c2_sub:"Sample lesson",c2_desc:"Li Bai — Poem and translation",c3_title:"Exercises",c3_sub:"Sample lesson",c3_desc:"Interactive Q&A exercise",c4_title:"Tests",c4_sub:"Sample lesson",c4_desc:"3-question mini-test",tg_continue:"Continue in Telegram!",watch_btn:"▶ Watch sample lesson",tg_join:"📲 Join Telegram group",close_btn:"✕ Close",tg_group:"Our group",which_correct:"Which is correct?",test_q_prev:'What does "中国" mean?',t_xitoy:"China",t_xitoylik:"Chinese person",t_xitoy_til:"Chinese",notif_title:"Notifications",notif_read:"Mark all as read",notif_all:"All updates →",n1t:"New HSK 1 lesson added!",n1s:"Today • Greeting lesson",n2t:"Join our Telegram group!",n2s:"500+ students already joined",n3t:"HSK 2 lessons updated",n3s:"Yesterday • 50 new words",words_lbl:"WORDS",sentences_lbl:"SENTENCES",vocab_lbl:"VOCABULARY",you:"You",me:"Me",he:"He",good:"Good",moon:"Moon",frost:"Frost",homeland:"Homeland",bright:"Bright",miss:"To miss",bed:"Bed",d_til_title:"Chinese Language — Sample Lesson",d_til_sub:"HSK 1 • Basic words",d_til_tip:"Most commonly used greeting words.",d_til_note:"4 tones. Join our Telegram for full lessons!",s_hello:"Hello!",s_howare:"How are you?",s_iamfine:"I'm fine.",s_thanks:"Thank you!",s_bye:"Goodbye!",d_ada_title:"Chinese Literature — Sample Lesson",d_ada_sub:"Tang Dynasty • Li Bai",d_ada_tip:"Li Bai's famous poem 'Quiet Night Thoughts'.",poem_sub:"Jìng yè sī — 'Quiet Night Thoughts' · Li Bai",poem_trans:"Chuáng qián — Moonlight before my bed,<br>Yí shì — Like frost upon the ground,<br>Jǔ tóu — I raised my head to see the moon,<br>Dī tóu — Then missed my distant home.",d_ada_note:"Written 726 AD. Taught in Chinese schools.",d_mash_title:"Exercises — Sample Lesson",d_mash_sub:"HSK 1 • Greeting phrases",d_mash_tip:"Select the correct answer!",q_text:"❓ Which is 'Where are you from?' in Chinese?",q_ok:"✅ Correct! 你是哪里人？",q_bad:"❌ Incorrect! Correct: C",retry:"🔄 Try again",tg_more_ex:"📲 More exercises on Telegram",d_test_title:"Tests — Sample Lesson",d_test_sub:"3-question mini-test",d_test_tip:"Answer each question!",check_btn:"✔ Check",tg_more_test:"📲 More tests on Telegram"},
+  zh:{subtitle:"用简单有趣的方式学习中文！",nav_home:"首页",nav_courses:"课程",nav_adv:"优势",nav_lit:"文学",nav_ex:"练习",nav_test:"测试",nav_contact:"联系",tarjimon:"翻译服务",search:"搜索...",hero_title:"专业学习中文！",hero_note:"查看示例课程，后续在Telegram群组继续！",hsk1:"初级",hsk2:"初级+",hsk3:"中级",hsk4:"中级+",hsk5:"高级",hsk6:"高级+",adv_title:"为什么选择UzChina Learn？",adv_subtitle:"平台主要优势",adv1_title:"专业教师",adv1_desc:"在中国学习的经验丰富的教师",adv_tag1:"经验丰富",adv3_title:"通过Telegram学习",adv3_desc:"随时随地通过Telegram学习",adv_tag3:"便捷",adv5_title:"互动练习",adv5_desc:"通过测试和文学培养技能",adv_tag5:"实践",adv6_title:"免费试听课",adv6_desc:"每个级别的免费试听课程",adv_tag6:"免费",cards_title:"示例课程",c1_title:"中文",c1_sub:"示例课程",c1_desc:"基础词汇和句子",c2_title:"中国文学",c2_sub:"示例课程",c2_desc:"李白 — 诗歌与翻译",c3_title:"练习",c3_sub:"示例课程",c3_desc:"互动问答练习",c4_title:"测试",c4_sub:"示例课程",c4_desc:"3题迷你测试",tg_continue:"续集在Telegram群组！",watch_btn:"▶ 查看示例课程",tg_join:"📲 加入Telegram群组",close_btn:"✕ 关闭",tg_group:"我们的群组",which_correct:"哪个正确？",test_q_prev:'"中国"的意思是什么？',t_xitoy:"中国",t_xitoylik:"中国人",t_xitoy_til:"中文",notif_title:"通知",notif_read:"全部标为已读",notif_all:"所有更新 →",n1t:"新增HSK 1课程！",n1s:"今天 • 问候课程",n2t:"加入我们的Telegram群！",n2s:"500+学生已加入",n3t:"HSK 2课程已更新",n3s:"昨天 • 新增50个词汇",words_lbl:"词汇",sentences_lbl:"句子",vocab_lbl:"生词",you:"你/您",me:"我",he:"他",good:"好",moon:"月亮",frost:"霜",homeland:"故乡",bright:"明亮",miss:"思念",bed:"床",d_til_title:"中文 — 示例课程",d_til_sub:"HSK 1 • 基础词汇",d_til_tip:"最常用的问候语。",d_til_note:"4个声调。加入Telegram获取完整课程！",s_hello:"你好！",s_howare:"你好吗？",s_iamfine:"我很好。",s_thanks:"谢谢！",s_bye:"再见！",d_ada_title:"中国文学 — 示例课程",d_ada_sub:"唐代 • 李白",d_ada_tip:"李白著名诗歌《静夜思》。",poem_sub:"静夜思 — 李白",poem_trans:"床前明月光 — 床前一片明月光，<br>疑是地上霜 — 疑是地上白霜，<br>举头望明月 — 抬头望明月，<br>低头思故乡 — 低头思故乡。",d_ada_note:"写于726年，中国学校课程中教授。",d_mash_title:"练习 — 示例课程",d_mash_sub:"HSK 1 • 问候短语",d_mash_tip:"选择正确答案！",q_text:"❓ '你从哪里来？'的中文翻译是？",q_ok:"✅ 正确！你是哪里人？",q_bad:"❌ 错误！正确答案：C",retry:"🔄 重试",tg_more_ex:"📲 更多练习在Telegram",d_test_title:"测试 — 示例课程",d_test_sub:"3题迷你测试",d_test_tip:"回答每个问题！",check_btn:"✔ 检查",tg_more_test:"📲 更多测试在Telegram"}
+};
+
+var lang='uz';
+
+function toggleLang(e){e.stopPropagation();document.getElementById('langDrop').classList.toggle('open');}
+function setLang(l,e){
+  if(e)e.stopPropagation();
+  lang=l;
+  document.documentElement.setAttribute('data-lang',l);
+  var flags={uz:'🇺🇿 UZ',ru:'🇷🇺 RU',en:'🇬🇧 EN',zh:'🇨🇳 ZH'};
+  document.getElementById('langBtn').textContent=flags[l]+' ▾';
+  document.querySelectorAll('.lang-opt').forEach(function(o){o.classList.remove('active');});
+  if(e&&e.target)e.target.closest('.lang-opt').classList.add('active');
+  document.getElementById('langDrop').classList.remove('open');
+  applyT();
+  trackV();
+}
+function applyT(){
+  var t=T[lang];
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    var k=el.getAttribute('data-t');
+    if(t[k]!==undefined){
+      if(el.tagName==='INPUT'){el.placeholder=t[k];}
+      else{el.innerHTML=t[k];}
+    }
+  });
+  document.querySelectorAll('[data-ph]').forEach(function(el){
+    var k=el.getAttribute('data-ph');
+    if(t[k])el.placeholder=t[k];
+  });
+}
+
+// NOTIFICATIONS
+function toggleNotif(e){
+  e.stopPropagation();
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+function markAllRead(){
+  document.querySelectorAll('.ni.unread').forEach(function(i){i.classList.remove('unread');});
+  document.getElementById('notifDot').style.display='none';
+}
+document.addEventListener('click',function(e){
+  var p=document.getElementById('notifPanel');
+  var b=document.getElementById('notifBtn');
+  if(p&&!b.contains(e.target)&&!p.contains(e.target))p.classList.remove('open');
+  var d=document.getElementById('langDrop');
+  var lb=document.getElementById('langBtn');
+  if(d&&!lb.contains(e.target)&&!d.contains(e.target))d.classList.remove('open');
+});
+
+// HSK DATA
+var hskData={
+  1:{c:'red',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'你',p:'nǐ',m:'Siz',e:'你好 — Salom'},{h:'好',p:'hǎo',m:'Yaxshi',e:'你好！'},{h:'我',p:'wǒ',m:'Men',e:'我是... — Men...'},{h:'是',p:'shì',m:"bo'lmoq",e:'我是学生。'}],s:[{c:'你好！',t:'Salom!'},{c:'你好吗？',t:'Yaxshimisiz?'},{c:'我很好，谢谢！',t:'Yaxshiman, rahmat!'}]},
+  2:{c:'gold',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'谢谢',p:'xièxie',m:'Rahmat',e:'谢谢你！'},{h:'不客气',p:'bú kèqi',m:'Arzimaydi',e:'不客气！'},{h:'对不起',p:'duìbuqǐ',m:'Kechirasiz',e:'对不起！'},{h:'没关系',p:'méi guānxi',m:"Hech narsa emas",e:'没关系。'}],s:[{c:'谢谢你的帮助！',t:'Yordamingiz uchun rahmat!'},{c:'对不起，我迟到了。',t:'Kechirasiz, kechikdim.'},{c:'没关系，请坐。',t:"Hech gap emas, o'tiring."}]},
+  3:{c:'',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'学习',p:'xuéxí',m:"O'rganmoq",e:"我学习中文。"},{h:'中文',p:'zhōngwén',m:'Xitoy tili',e:'中文很难。'},{h:'工作',p:'gōngzuò',m:'Ish',e:'我在工作。'},{h:'朋友',p:'péngyǒu',m:"Do'st",e:"他是我的朋友。"}],s:[{c:'我学习中文。',t:"Men xitoy tilini o'rganaman."},{c:'你做什么工作？',t:"Siz nima ish qilasiz?"},{c:'他是我最好的朋友。',t:"U mening eng yaxshi do'stim."}]},
+  4:{c:'red',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'因为',p:'yīnwèi',m:'Chunki',e:'因为下雨...'},{h:'所以',p:'suǒyǐ',m:'Shuning uchun',e:'...所以不去。'},{h:'虽然',p:'suīrán',m:'Garchi',e:'虽然很难...'},{h:'但是',p:'dànshì',m:'Lekin',e:'...但是我会努力。'}],s:[{c:'因为下雨，所以我不去。',t:"Yomg'ir yogʻayotgani uchun bormayman."},{c:'虽然很难，但是我会努力。',t:"Garchi qiyin bo'lsa ham, harakat qilaman."},{c:'我已经学了三年中文了。',t:"Men allaqachon 3 yil xitoy tilini o'rgandim."}]},
+  5:{c:'gold',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'不仅',p:'bùjǐn',m:'Nafaqat',e:'不仅...而且...'},{h:'而且',p:'érqiě',m:'Balki',e:'...而且...'},{h:'尽管',p:'jǐnguǎn',m:'Garchi',e:'尽管...'},{h:'仍然',p:'réngrán',m:'Baribir',e:'...仍然...'}],s:[{c:'他不仅聪明，而且勤奋。',t:"U nafaqat aqlli, balki mehnatkash."},{c:'尽管困难重重，他仍然坚持。',t:"Qiyinchiliklarga qaramay, u davom etdi."}]},
+  6:{c:'',lnk:'https://t.me/uzchina_til_darslari',w:[{h:'哲学',p:'zhéxué',m:'Falsafa',e:'哲学思想'},{h:'抽象',p:'chōuxiàng',m:'Mavhum',e:'抽象概念'},{h:'辩论',p:'biànlùn',m:'Bahs',e:'进行辩论'},{h:'精髓',p:'jīngsuǐ',m:'Mohiyat',e:'文化精髓'}],s:[{c:'语言是文化的载体。',t:"Til — madaniyat tashuvchisi."},{c:'通过学习语言了解世界。',t:"Til orqali dunyoni bilib olamiz."}]}
+};
+
+function openHsk(n,e){
+  e.preventDefault();
+  var wrap=document.getElementById('hsk-detail');
+  var box=document.getElementById('hsk-detail-box');
+  var d=hskData[n];
+  var cc=d.c||'red';var btnC=d.c==='gold'?'gold':d.c===''?'or':'red';
+  var wH=d.w.map(function(w){return '<div class="char-it"><div class="ch-big" style="font-family:\'Noto Sans SC\',sans-serif;">'+w.h+'</div><div><div class="ch-p">'+w.p+'</div><div class="ch-m">'+w.m+'</div><div class="ch-e">'+w.e+'</div></div></div>';}).join('');
+  var sH=d.s.map(function(s){return '<div class="sent"><div class="s-cn">'+s.c+'</div><div class="s-tr">'+s.t+'</div></div>';}).join('');
+  box.innerHTML='<div class="dh '+(d.c||'')+'"><div class="dh-l"><div class="dh-ico">学</div><div><h2>HSK '+n+' — Namuna Dars</h2><p>Asosiy so\'zlar va iboralar</p></div></div><button class="xbtn" onclick="closeHsk()">✕</button></div><div class="db"><div class="tip'+(d.c==='gold'?' gold':'')+'"><strong>📌 HSK '+n+'</strong> darajasiga xos asosiy so\'zlar</div><span class="'+(d.c==='gold'?'lg':'lr')+'">SO\'ZLAR</span><div class="chars-g" style="margin-top:9px;">'+wH+'</div><div class="div"></div><span class="'+(d.c==='gold'?'lg':'lr')+'">JUMLALAR</span><div class="sent-l" style="margin-top:9px;">'+sH+'</div><div class="tip'+(d.c==='gold'?' gold':'')+'"><strong>💡 </strong>To\'liq darslar uchun Telegram guruhimizga qo\'shiling!</div></div><div class="dcta"><a href="'+d.lnk+'" target="_blank" class="btn '+(d.c||'red')+'">📲 Telegram guruhga qo\'shilish</a><button class="btn '+(d.c==='gold'?'og':'or')+'" onclick="closeHsk()">✕ Yopish</button></div>';
+  wrap.classList.add('open');
+  setTimeout(function(){wrap.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+}
+function closeHsk(){document.getElementById('hsk-detail').classList.remove('open');}
+
+// DETAIL OPEN/CLOSE
+function openDetail(id){
+  ['til','ada','mashq','test'].forEach(function(k){if(k!==id)document.getElementById('d-'+k).classList.remove('open');});
+  var el=document.getElementById('d-'+id);
+  el.classList.add('open');
+  if(id==='test'){resetTest();}
+  if(id==='mashq'){resetQ();}
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+}
+function closeDetail(id){document.getElementById('d-'+id).classList.remove('open');}
+
+// QUIZ
+function checkQ(el,ok){
+  document.querySelectorAll('.qo').forEach(function(o){o.onclick=null;});
+  if(ok){el.classList.add('ok');document.getElementById('qOk').style.display='block';document.getElementById('qBad').style.display='none';}
+  else{el.classList.add('bad');document.getElementById('qBad').style.display='block';document.getElementById('qOk').style.display='none';document.querySelectorAll('.qo')[2].classList.add('sc');}
+}
+function resetQ(){
+  var o=document.querySelectorAll('.qo');
+  o[0].className='qo';o[0].onclick=function(){checkQ(this,false);};
+  o[1].className='qo';o[1].onclick=function(){checkQ(this,false);};
+  o[2].className='qo';o[2].onclick=function(){checkQ(this,true);};
+  document.getElementById('qOk').style.display='none';
+  document.getElementById('qBad').style.display='none';
+}
+
+// TEST
+var tQs=[
+  {q:'"中国" so\'zining ma\'nosi nima?',opts:['Xitoy (mamlakat)','Xitoylik','Xitoy tili'],a:0,e:'"中国" (Zhōngguó) = Markaziy mamlakat = Xitoy.'},
+  {q:'"你好" qanday tarjima qilinadi?',opts:['Xayr','Salom','Rahmat'],a:1,e:'"你好" (Nǐ hǎo) = Salom!'},
+  {q:'"谢谢" ning ma\'nosi nima?',opts:['Kechirasiz','Salom','Rahmat'],a:2,e:'"谢谢" (Xièxie) = Rahmat!'}
+];
+var tIdx=0,tSel=null;
+function resetTest(){tIdx=0;tSel=null;for(var i=0;i<tQs.length;i++)document.getElementById('td'+i).classList.remove('done');renderTest();}
+function renderTest(){
+  tSel=null;var q=tQs[tIdx];var L=['A','B','C'];
+  var h='<div class="qq">❓ Savol '+(tIdx+1)+'/'+tQs.length+': '+q.q+'</div><div class="t-opts" id="tOpts">';
+  q.opts.forEach(function(o,i){h+='<div class="to" onclick="selT(this,'+i+')"><div class="tl">'+L[i]+'</div><span>'+o+'</span></div>';});
+  h+='</div>';
+  document.getElementById('tContent').innerHTML=h;
+  document.getElementById('bCheck').style.display='';
+  document.getElementById('bNext').style.display='none';
+}
+function selT(el,i){document.querySelectorAll('.to').forEach(function(o){o.classList.remove('sel');});el.classList.add('sel');tSel=i;}
+function checkTest(){
+  if(tSel===null){alert('Javobni tanlang!');return;}
+  var q=tQs[tIdx];
+  document.querySelectorAll('.to').forEach(function(o,i){o.onclick=null;if(i===q.a)o.classList.add('correct');else if(i===tSel&&i!==q.a)o.classList.add('wrong');});
+  var ex=document.createElement('div');ex.className='tip'+(tSel===q.a?' gold':'');ex.style.marginTop='11px';
+  ex.innerHTML=(tSel===q.a?'✅ To\'g\'ri! ':'❌ Noto\'g\'ri! ')+'<strong>'+q.e+'</strong>';
+  document.getElementById('tContent').appendChild(ex);
+  document.getElementById('td'+tIdx).classList.add('done');
+  document.getElementById('bCheck').style.display='none';
+  if(tIdx<tQs.length-1){document.getElementById('bNext').style.display='';document.getElementById('bNext').textContent='Keyingisi →';}
+  else{var f=document.createElement('div');f.className='tip gold';f.style.marginTop='10px';f.innerHTML='🎉 <strong>Barakalla! Test yakunlandi!</strong>';document.getElementById('tContent').appendChild(f);document.getElementById('bNext').style.display='';document.getElementById('bNext').textContent='🔄 Qayta';}
+}
+function nextTest(){tIdx++;if(tIdx>=tQs.length){tIdx=0;for(var i=0;i<tQs.length;i++)document.getElementById('td'+i).classList.remove('done');}renderTest();}
+
+// ADMIN
+function openAdmin(){document.getElementById('admOv').classList.add('open');updStats();updV();}
+function closeAdmin(){document.getElementById('admOv').classList.remove('open');}
+function admOutside(e){if(e.target.id==='admOv')closeAdmin();}
+function aTab(id,el){
+  document.querySelectorAll('.atab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.atc').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('atc-'+id).classList.add('active');
+  if(id==='visitors')updV();if(id==='stats')updStats();
+}
+
+// VISITOR TRACKING
+var isMob=/Mobi|Android/i.test(navigator.userAgent);
+function trackV(){
+  var vs=JSON.parse(localStorage.getItem('ucl_v')||'[]');
+  vs.unshift({t:new Date().toLocaleString(),l:lang,d:isMob?'📱 Mobil':'🖥️ Desktop',p:location.pathname||'/'});
+  if(vs.length>200)vs=vs.slice(0,200);
+  localStorage.setItem('ucl_v',JSON.stringify(vs));
+}
+trackV();
+
+function updStats(){
+  var vs=JSON.parse(localStorage.getItem('ucl_v')||'[]');
+  document.getElementById('stTotal').textContent=vs.length;
+  var td=new Date().toLocaleDateString();
+  document.getElementById('stToday').textContent=vs.filter(function(v){return v.t&&v.t.includes(td);}).length||1;
+  document.getElementById('stOnline').textContent=Math.floor(Math.random()*4)+1;
+  var mob=vs.filter(function(v){return v.d&&v.d.includes('Mobil');}).length;
+  var tot=vs.length||1;
+  document.getElementById('stMob').textContent=Math.round(mob/tot*100)+'%';
+  document.getElementById('stDesk').textContent=Math.round((tot-mob)/tot*100)+'%';
+  var lc={uz:0,ru:0,en:0,zh:0};
+  vs.forEach(function(v){if(lc[v.l]!==undefined)lc[v.l]++;});
+  var lnames={uz:'🇺🇿 O\'zbek',ru:'🇷🇺 Rus',en:'🇬🇧 English',zh:'🇨🇳 Xitoy'};
+  var lh='';
+  Object.keys(lc).forEach(function(l){
+    var p=Math.round(lc[l]/tot*100);
+    lh+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="min-width:100px;font-size:11px;font-weight:600;">'+lnames[l]+'</span><div style="flex:1;height:7px;background:#e5e7eb;border-radius:4px;"><div style="width:'+p+'%;height:100%;background:var(--red);border-radius:4px;"></div></div><span style="min-width:45px;text-align:right;font-size:11px;font-weight:700;">'+lc[l]+' ('+p+'%)</span></div>';
+  });
+  document.getElementById('langStat').innerHTML=lh;
+}
+function updV(){
+  var vs=JSON.parse(localStorage.getItem('ucl_v')||'[]').slice(0,30);
+  var h='';
+  if(!vs.length){h='<tr><td colspan="5" style="text-align:center;color:var(--tl);padding:16px;">Hali tashriflar yo\'q</td></tr>';}
+  else{vs.forEach(function(v,i){h+='<tr><td>'+(i+1)+'</td><td style="font-size:10px;">'+v.t+'</td><td><span class="bdg gold">'+v.l.toUpperCase()+'</span></td><td style="font-size:11px;">'+v.d+'</td><td style="font-size:10px;color:var(--tl);">'+(v.p||'/')+'</td></tr>';});}
+  document.getElementById('vList').innerHTML=h;
+}
+function clearV(){if(confirm("Barcha tashriflarni o'chirish??")){localStorage.removeItem('ucl_v');updStats();updV();}}
+function saveL(k){var v=document.getElementById('lnk_'+k).value;if(!v){alert('Havola kiriting!');return;}localStorage.setItem('ucll_'+k,v);alert('✅ Saqlandi!');}
+
+function addNotif(){
+  var em=document.getElementById('nEmoji').value;
+  var cl=document.getElementById('nColor').value;
+  var ti=document.getElementById('nTitle').value;
+  var tx=document.getElementById('nText').value;
+  if(!ti||!tx){alert('Sarlavha va matn kiriting!');return;}
+  var ns=JSON.parse(localStorage.getItem('ucl_notifs')||'[]');
+  ns.unshift({em:em,cl:cl,ti:ti,tx:tx,t:new Date().toLocaleString()});
+  localStorage.setItem('ucl_notifs',JSON.stringify(ns));
+  var nl=document.getElementById('notifList');
+  var ni=document.createElement('div');ni.className='ni unread';
+  ni.innerHTML='<div class="ni-ico '+cl+'">'+em+'</div><div class="ni-tx"><strong>'+ti+'</strong><span>'+tx+'</span></div>';
+  nl.insertBefore(ni,nl.firstChild);
+  document.getElementById('notifDot').style.display='block';
+  document.getElementById('nTitle').value='';document.getElementById('nText').value='';
+  loadNotifAdm();alert('✅ Bildirishnoma qo\'shildi!');
+}
+function loadNotifAdm(){
+  var ns=JSON.parse(localStorage.getItem('ucl_notifs')||'[]');
+  if(!ns.length){document.getElementById('notifAdmList').innerHTML='<div style="text-align:center;color:var(--tl);padding:16px;font-size:12px;">Hali bildirishnomalar yo\'q</div>';return;}
+  var h='';
+  ns.forEach(function(n,i){h+='<div class="li"><div class="ni-ico '+n.cl+'" style="flex-shrink:0;">'+n.em+'</div><div style="flex:1;"><strong style="font-size:12px;">'+n.ti+'</strong><div style="font-size:11px;color:var(--tl);">'+n.tx+'</div></div><button onclick="delNotif('+i+')" style="padding:5px 10px;background:#fee2e2;color:var(--red);border:none;border-radius:6px;cursor:pointer;font-size:10px;font-weight:700;">🗑️</button></div>';});
+  document.getElementById('notifAdmList').innerHTML=h;
+}
+function delNotif(i){var ns=JSON.parse(localStorage.getItem('ucl_notifs')||'[]');ns.splice(i,1);localStorage.setItem('ucl_notifs',JSON.stringify(ns));loadNotifAdm();}
+
+// INIT
+document.addEventListener('DOMContentLoaded',function(){
+  // Load saved links
+  ['tg','til','ada','mash','test','tarj','ig','yt'].forEach(function(k){var s=localStorage.getItem('ucll_'+k);if(s&&document.getElementById('lnk_'+k))document.getElementById('lnk_'+k).value=s;});
+  // Load saved notifs
+  var ns=JSON.parse(localStorage.getItem('ucl_notifs')||'[]');
+  if(ns.length){
+    var nl=document.getElementById('notifList');
+    ns.slice(0,3).forEach(function(n){var ni=document.createElement('div');ni.className='ni unread';ni.innerHTML='<div class="ni-ico '+n.cl+'">'+n.em+'</div><div class="ni-tx"><strong>'+n.ti+'</strong><span>'+n.tx+'</span></div>';nl.insertBefore(ni,nl.firstChild);});
+    document.getElementById('notifDot').style.display='block';
+  }
+  loadNotifAdm();
+  renderTest();
+});
+</script>
+<script>
+// ============================================================
+// ZAMONAVIY ANIMATSIYA TIZIMI
+// ============================================================
+
+// 1. Page Loader
+(function(){
+  var loader = document.createElement('div');
+  loader.className = 'page-loader';
+  loader.id = 'pageLoader';
+  loader.innerHTML = '<div style="text-align:center;"><div class="loader-logo">学</div><div class="loader-text">UzChina Learn</div><div class="loader-bar"><div class="loader-fill"></div></div></div>';
+  document.body.prepend(loader);
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      loader.style.opacity = '0';
+      loader.style.transition = 'opacity .5s';
+      setTimeout(function(){ loader.remove(); }, 500);
+    }, 800);
+  });
+})();
+
+// 2. Scroll Progress Bar
+(function(){
+  var bar = document.createElement('div');
+  bar.className = 'scroll-bar';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = Math.min(pct, 100) + '%';
+  }, {passive:true});
+})();
+
+// 3. Intersection Observer — scroll animatsiyalar
+(function(){
+  var els = document.querySelectorAll('.adv-card, .card, .fsoc, .stat-c, .hsk-card, .char-it, .voc, .sent');
+  els.forEach(function(el, i){
+    el.classList.add('anim-hidden');
+    if(i % 3 === 1) el.classList.add('anim-from-left');
+    if(i % 5 === 3) el.classList.add('anim-from-right');
+  });
+
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var delay = entry.target.getAttribute('data-delay') || 0;
+        setTimeout(function(){
+          entry.target.classList.add('anim-visible');
+        }, delay);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin:'0px 0px -40px 0px'});
+
+  els.forEach(function(el, i){
+    el.setAttribute('data-delay', (i % 6) * 70);
+    obs.observe(el);
+  });
+})();
+
+// 4. Counter animatsiya (statistika)
+function animateCounter(el, target, duration){
+  var start = 0;
+  var step = target / (duration / 16);
+  var timer = setInterval(function(){
+    start += step;
+    if(start >= target){start = target; clearInterval(timer);}
+    el.textContent = Math.floor(start);
+  }, 16);
+}
+
+// 5. Ripple effect barcha tugmachalar uchun
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.btn, .hsk-card, .nav-icon');
+  if(!btn) return;
+  var rect = btn.getBoundingClientRect();
+  var ripple = document.createElement('span');
+  ripple.style.cssText = 'position:absolute;border-radius:50%;background:rgba(255,255,255,.35);width:10px;height:10px;left:' + (e.clientX - rect.left - 5) + 'px;top:' + (e.clientY - rect.top - 5) + 'px;animation:ripple .6s ease-out forwards;pointer-events:none;';
+  if(!['relative','absolute','fixed'].includes(getComputedStyle(btn).position)){
+    btn.style.position = 'relative';
+  }
+  btn.appendChild(ripple);
+  setTimeout(function(){ ripple.remove(); }, 700);
+});
+
+// 6. Particle effect — HSK card bosilganda
+function createParticles(x, y, color){
+  for(var i = 0; i < 8; i++){
+    var p = document.createElement('div');
+    var size = Math.random() * 8 + 4;
+    var angle = (Math.PI * 2 / 8) * i;
+    var dist = Math.random() * 60 + 30;
+    p.className = 'particle';
+    p.style.cssText = 'width:'+size+'px;height:'+size+'px;background:'+color+';left:'+x+'px;top:'+y+'px;' +
+      'animation-delay:' + (Math.random() * 0.1) + 's;' +
+      'animation-duration:' + (0.6 + Math.random() * 0.4) + 's;' +
+      'transform:translate(' + Math.cos(angle)*dist + 'px,' + Math.sin(angle)*dist + 'px);';
+    document.body.appendChild(p);
+    setTimeout(function(){ p.remove(); }, 1200);
+  }
+}
+
+document.querySelectorAll('.hsk-card').forEach(function(card){
+  card.addEventListener('click', function(e){
+    var color = card.classList.contains('red') ? '#D42B2B' : card.classList.contains('gold') ? '#F5A623' : '#888';
+    createParticles(e.clientX, e.clientY, color);
+  });
+});
+
+// 7. Staggered card entrance
+(function(){
+  var cards = document.querySelectorAll('.cards-grid .card');
+  cards.forEach(function(card, i){
+    card.style.animationDelay = (i * 0.1) + 's';
+  });
+})();
+
+// 8. Smooth number counter for admin stats
+var origUpdStats = typeof updStats !== 'undefined' ? updStats : null;
+function updStatsAnimated(){
+  if(origUpdStats) origUpdStats();
+  setTimeout(function(){
+    var nums = ['stTotal', 'stToday', 'stOnline'];
+    nums.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){
+        var val = parseInt(el.textContent) || 0;
+        animateCounter(el, val, 600);
+      }
+    });
+  }, 100);
+}
+// Override
+if(typeof updStats !== 'undefined'){
+  var _updStats = updStats;
+  updStats = function(){ _updStats(); setTimeout(function(){
+    ['stTotal','stToday','stOnline'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){var v=parseInt(el.textContent)||0;animateCounter(el,v,600);}
+    });
+  },100);};
+}
+
+// 9. Active nav link highlight on scroll
+(function(){
+  var sections = document.querySelectorAll('section[id], div[id="kurslar"]');
+  var links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 80;
+    sections.forEach(function(sec){
+      if(y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight){
+        links.forEach(function(l){l.classList.remove('active');});
+        var active = document.querySelector('.nav-links a[href="#'+sec.id+'"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, {passive:true});
+})();
+
+// 10. Hover tilt effect on cards
+(function(){
+  var cards = document.querySelectorAll('.card, .adv-card');
+  cards.forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'translateY(-8px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 6) + 'deg) scale(1.02)';
+    });
+    card.addEventListener('mouseleave', function(){
+      card.style.transform = '';
+    });
+  });
+})();
+
+// 11. Logo icon spin on hover
+(function(){
+  var logoIcon = document.querySelector('.logo-icon');
+  if(logoIcon){
+    logoIcon.addEventListener('mouseenter', function(){
+      this.style.animation = 'wobble .5s ease both';
+    });
+    logoIcon.addEventListener('animationend', function(){
+      this.style.animation = '';
+    });
+  }
+})();
+
+// 12. HSK card number glow
+(function(){
+  document.querySelectorAll('.hsk-card').forEach(function(card){
+    card.addEventListener('mouseenter', function(){
+      var num = card.querySelector('.hsk-n');
+      if(num) num.style.animation = 'glowPulse .8s ease both';
+    });
+    card.addEventListener('mouseleave', function(){
+      var num = card.querySelector('.hsk-n');
+      if(num) num.style.animation = '';
+    });
+  });
+})();
+</script>
+<script>
+// ====== MOBILE DRAWER ======
+function toggleMenu(){
+  var drawer = document.getElementById('mobileDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var ham = document.getElementById('hamburger');
+  var isOpen = drawer.classList.contains('open');
+  if(isOpen){ closeMenu(); } else { openMenu(); }
+}
+function openMenu(){
+  document.getElementById('mobileDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('hamburger').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu(){
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+// Close on resize
+window.addEventListener('resize', function(){
+  if(window.innerWidth > 768) closeMenu();
+}, {passive:true});
+// Smooth scroll for drawer links
+document.querySelectorAll('.drawer-links a, .drawer-tarjimon').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var href = a.getAttribute('href');
+    if(href && href.startsWith('#')){
+      e.preventDefault();
+      closeMenu();
+      setTimeout(function(){
+        var target = document.querySelector(href);
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      }, 320);
+    }
+  });
+});
+// Set lang from mobile drawer
+function setLangMob(l){
+  // Update drawer buttons
+  ['UZ','RU','EN','ZH'].forEach(function(k){
+    var btn = document.getElementById('dl'+k);
+    if(btn) btn.classList.remove('active-lang');
+  });
+  var activeBtn = document.getElementById('dl'+l.toUpperCase());
+  if(activeBtn) activeBtn.classList.add('active-lang');
+  // Delegate to main setLang
+  setLang(l, null);
+}
+</script>
+</body>
+</html>
